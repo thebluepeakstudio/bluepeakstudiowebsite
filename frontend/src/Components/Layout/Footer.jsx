@@ -1,229 +1,60 @@
-import React from "react";
-import { NavLink } from "react-router-dom";
-import { useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { CONTACT_PHONE_DISPLAY, TEL_URL } from "../../config/contact";
+import { SiteContainer } from "../public/SiteShell";
 
-const Footer = () => {
-  const location = useLocation();
+export default function Footer() {
   return (
-    <footer className="relative overflow-hidden py-28">
-
-      {/* BIG BACKGROUND TEXT — decorative only, not a heading */}
-      <div
-        aria-hidden="true"
-        className="absolute top:0 lg:bottom-0 left-1/2 -translate-x-1/2 
-      text-[5rem] md:text-[6rem] lg:text-[20vw] font-bold text-white/5 select-none pointer-events-none"
-      >
-        bluepeak
-      </div>
-
-      <div className="max-w-[1300px] mx-auto px-6 relative z-10 dm-sans">
-
-        {/* TOP SECTION */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 lg:gap-12">
-
-          {/* CONTACT */}
-          <div className="space-y-4">
-            <p className="text-sm text-white/40 tracking-widest">
-              [ CALL US ]
+    <footer className="border-t border-outline-subtle bg-obsidian">
+      <SiteContainer className="flex flex-col gap-gutter-xl py-section-md">
+        <div className="grid grid-cols-1 gap-gutter-xl md:grid-cols-3">
+          <div>
+            <p className="font-display text-headline-md uppercase text-ink-primary">BluePeak</p>
+            <p className="mt-gutter-sm max-w-sm font-body text-body-sm text-pretty text-ink-secondary">
+              Websites, custom software, and business systems for teams that need clarity, speed, and ownership.
             </p>
-
-            <a href={TEL_URL} className="text-sm lg:text-lg text-white transition-opacity hover:opacity-80">
+          </div>
+          <div>
+            <p className="font-mono text-mono-xs uppercase text-ink-muted">Contact</p>
+            <a href={TEL_URL} className="mt-gutter-sm block font-body text-body-md text-ink-primary hover:text-violet-accent">
               {CONTACT_PHONE_DISPLAY}
             </a>
-
-            <p className="text-sm text-white/40 tracking-widest mt-6">
-              [ MAIL US ]
-            </p>
-
-            <p className="text-sm lg:text-lg font-semibold break-all">
+            <a
+              href="mailto:thebluepeakstudio@gmail.com"
+              className="mt-1 block font-body text-body-sm text-ink-secondary hover:text-violet-accent"
+            >
               thebluepeakstudio@gmail.com
-            </p>
+            </a>
           </div>
-
-
-          {/* NAVIGATION */}
           <div>
-            <p className="text-sm text-white/40 tracking-widest mb-4">
-              [ NAVIGATION ]
-            </p>
-
-            <ul className="space-y-3 text-white/80">
+            <p className="font-mono text-mono-xs uppercase text-ink-muted">Explore</p>
+            <ul className="mt-gutter-sm space-y-2 font-body text-body-sm">
               <li>
-                <NavLink to="/" end className={({ isActive }) =>
-                  isActive ? "text-yellow-400 font-semibold" : "hover:text-white"
-                }>
-                  Home
-                </NavLink>
-              </li>
-
-              <li>
-                <NavLink to="/projects" className={({ isActive }) =>
-                  isActive ? "text-yellow-400 font-semibold" : "hover:text-white"
-                }>
-                  Projects
-                </NavLink>
-              </li>
-
-              <li>
-                <NavLink to="/services" className={({ isActive }) =>
-                  isActive ? "text-yellow-400 font-semibold" : "hover:text-white"
-                }>
+                <Link to="/services" className="text-ink-secondary hover:text-violet-accent">
                   Services
-                </NavLink>
+                </Link>
               </li>
-
               <li>
-                <NavLink to="/about-us" className={({ isActive }) =>
-                  isActive ? "text-yellow-400 font-semibold" : "hover:text-white"
-                }>
-                  About
-                </NavLink>
+                <Link to="/projects" className="text-ink-secondary hover:text-violet-accent">
+                  Projects
+                </Link>
               </li>
-
               <li>
-                <NavLink to="/blogs" className={({ isActive }) =>
-                  isActive ? "text-yellow-400 font-semibold" : "hover:text-white"
-                }>
-                  Blog
-                </NavLink>
-              </li>
-
-              <li>
-                <NavLink to="/contact" className={({ isActive }) =>
-                  isActive ? "text-yellow-400 font-semibold" : "hover:text-white"
-                }>
+                <Link to="/contact" className="text-ink-secondary hover:text-violet-accent">
                   Contact
-                </NavLink>
+                </Link>
               </li>
             </ul>
           </div>
-
-
-          {/* SERVICES */}
-          <div>
-            <p className="text-sm text-white/40 tracking-widest mb-4">
-              [ SERVICES ]
-            </p>
-
-            <ul className="space-y-3 text-white/80">
-              <li>Custom Software & Apps</li>
-              <li>Website Development</li>
-              <li>UI/UX Design</li>
-              <li>Business Dashboards</li>
-              <li>E-Commerce Solutions</li>
-            </ul>
-          </div>
-
-
-          {/* SOCIAL */}
-          <div>
-            <p className="text-sm text-white/40 tracking-widest mb-4">
-              [ FOLLOW US ]
-            </p>
-
-            <ul className="space-y-3 text-white/80">
-
-              {/* <li>
-                <a
-                  href="https://twitter.com/yourprofile"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`hover:text-white ${location.pathname === "/twitter" ? "text-yellow-400" : ""
-                    }`}
-                >
-                  Twitter
-                </a>
-              </li> */}
-
-              <li>
-                <a
-                  href="https://instagram.com/bluepeakstudio.in"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`hover:text-white ${location.pathname === "/instagram" ? "text-yellow-400" : ""
-                    }`}
-                >
-                  Instagram
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="https://www.linkedin.com/company/bluepeakstudio/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`hover:text-white ${location.pathname === "/linkedin" ? "text-yellow-400" : ""
-                    }`}
-                >
-                  LinkedIn
-                </a>
-              </li>
-
-              {/* <li>
-                <a
-                  href="https://linkedin.com/in/yourprofile"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`hover:text-white ${location.pathname === "/linkedin" ? "text-yellow-400" : ""
-                    }`}
-                >
-                  LinkedIn
-                </a>
-              </li> */}
-
-              {/* <li>
-                <a
-                  href="https://github.com/yourprofile"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`hover:text-white ${location.pathname === "/github" ? "text-yellow-400" : ""
-                    }`}
-                >
-                  GitHub
-                </a>
-              </li> */}
-
-            </ul>
-          </div>
-
         </div>
-
-
-        {/* BOTTOM BAR */}
-        {/* BOTTOM BAR */}
-        <div className="mt-24 flex flex-col md:flex-row justify-between text-sm text-white/40 gap-4 items-center">
-
-          <p>
-            ©2026 BluePeak Studio. All Rights Reserved
-          </p>
-
-          <div className="flex gap-6">
-            <NavLink
-              to="/privacy-policy"
-              className={({ isActive }) =>
-                isActive ? "text-yellow-400" : "hover:text-white transition-colors"
-              }
-            >
-              Privacy Policy
-            </NavLink>
-
-            {/* <NavLink
-              to="/terms-and-conditions"
-              className={({ isActive }) =>
-                isActive ? "text-yellow-400" : "hover:text-white transition-colors"
-              }
-            >
-              Terms & Conditions
-            </NavLink> */}
-          </div>
-
+        <div className="flex flex-col gap-gutter-sm border-t border-outline-subtle pt-gutter-lg sm:flex-row sm:items-center sm:justify-between">
+          <span className="font-mono text-mono-xs uppercase text-ink-muted">
+            © {new Date().getFullYear()} BLUEPEAK STUDIO · WEBSITES · SOFTWARE
+          </span>
+          <Link to="/privacy-policy" className="font-mono text-mono-xs text-ink-muted hover:text-violet-accent">
+            Privacy policy
+          </Link>
         </div>
-
-      </div>
-
+      </SiteContainer>
     </footer>
-  )
+  );
 }
-
-export default Footer

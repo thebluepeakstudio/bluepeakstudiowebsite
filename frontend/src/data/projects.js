@@ -75,6 +75,7 @@
     },
   },
   {
+    slug: "chikoo-constructions",
     title: "Chikoo Constructions",
     category: "Real Estate",
     desc: "A high-performance corporate portal for a premier construction firm, featuring interactive project galleries and optimized lead generation flows.",
@@ -83,6 +84,19 @@
     img: "https://ik.imagekit.io/bluepeakstudio/BluePeak%20Studio/Screenshot%202026-04-24%20223201.png",
     link: "https://www.chikooconstructions.com/",
     size: "large",
+    caseStudy: {
+      overview:
+        "A marketing and lead-generation website for a construction firm that needed to showcase live projects and convert site visitors into qualified enquiries.",
+      problem:
+        "The previous site was slow, hard to update, and failed to present project work clearly — costing the firm inbound leads.",
+      solution:
+        "We rebuilt the portal with fast page loads, project galleries, and conversion-focused enquiry flows tied to their sales process.",
+      highlights: [
+        "Interactive project galleries for under-construction and completed sites",
+        "Optimized lead capture for high-intent visitors",
+        "Fast, mobile-first experience for on-site browsing",
+      ],
+    },
   },
   {
     title: "WanderLust",
@@ -105,6 +119,7 @@
     size: "small",
   },
   {
+    slug: "mr-corrugators",
     title: "MR Corrugators",
     category: "Manufacturing",
     desc: "Packaging manufacturers of high-quality packaging solutions.",
@@ -113,6 +128,43 @@
     img: "https://ik.imagekit.io/bluepeakstudio/BluePeak%20Studio/Screenshot%202026-04-24%20222727.png",
     link: "https://mr-corrugators.vercel.app/",
     size: "small",
+    caseStudy: {
+      overview:
+        "A product and company website for a corrugators packaging manufacturer that needed a clear digital presence for B2B buyers.",
+      problem:
+        "Buyers struggled to understand product range and request quotes without calling the sales team.",
+      solution:
+        "We designed a clean React site with product storytelling, capability pages, and enquiry paths built for manufacturing buyers.",
+      highlights: [
+        "Clear packaging capability storytelling for B2B buyers",
+        "Fast React front-end with enquiry-ready CTAs",
+        "Production-ready stack with Node APIs",
+      ],
+    },
+  },
+  {
+    slug: "boho-batua",
+    title: "Boho Batua",
+    category: "E-Commerce",
+    desc: "Handcrafted luxury ethnic bags and purses — a Shopify storefront built for conversion and brand storytelling.",
+    tags: ["Shopify", "E-Commerce", "Liquid"],
+    color: "#B8860B",
+    img: "/images/projects/boho-batua.webp",
+    link: "",
+    size: "large",
+    caseStudy: {
+      overview:
+        "An e-commerce storefront for Boho Batua, a brand selling handcrafted luxury ethnic bags and purses on Shopify.",
+      problem:
+        "The brand needed a storefront that matched its craft aesthetic while staying fast, mobile-friendly, and easy to merchandise.",
+      solution:
+        "We built a Shopify experience centered on product photography, collection storytelling, and a checkout path tuned for gift and fashion buyers.",
+      highlights: [
+        "Shopify storefront for handcrafted bags and purses",
+        "Brand-led product storytelling and collection pages",
+        "Mobile-first checkout experience for fashion shoppers",
+      ],
+    },
   },
 ];
 

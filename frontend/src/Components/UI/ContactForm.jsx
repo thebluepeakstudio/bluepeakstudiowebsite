@@ -63,64 +63,92 @@ const ContactForm = ({ variant = "page", onSuccess }) => {
   };
 
   const isPopup = variant === "popup";
+  const isEditorial = variant === "editorial";
+
+  const fieldLabel = (text) =>
+    isEditorial ? (
+      <label className="font-mono text-mono-xs uppercase text-ink-secondary">{text}</label>
+    ) : (
+      <FormFieldLabel required>{text}</FormFieldLabel>
+    );
+
+  const inputClass = isEditorial ? "bp-input" : "";
 
   return (
     <div
       className={
-        isPopup
+        isPopup || isEditorial
           ? ""
           : "overflow-hidden rounded-3xl border border-white/10 bg-white/5 py-10 px-4 shadow-xl backdrop-blur-xl lg:ml-16 lg:mr-16 lg:px-10"
       }
     >
       <form
         onSubmit={handleSubmit}
-        className="contact-us-form dm-sans flex flex-col justify-center gap-3"
+        className={`flex flex-col gap-gutter-md ${isEditorial ? "" : "contact-us-form dm-sans justify-center gap-3"}`}
       >
-        <div>
-          <FormFieldLabel required>Name</FormFieldLabel>
+        <div className="flex flex-col gap-gutter-xs">
+          {fieldLabel("Your name")}
           <input
             type="text"
             name="name"
             value={formData.name}
             onChange={handleChange}
             required
+            className={inputClass}
+            placeholder={isEditorial ? "Alex Rivera" : undefined}
           />
         </div>
 
-        <div>
-          <FormFieldLabel required>Contact Number</FormFieldLabel>
+        <div className="flex flex-col gap-gutter-xs">
+          {fieldLabel("Contact number")}
           <input
             type="text"
             name="contactNo"
             value={formData.contactNo}
             onChange={handleChange}
             required
+            className={inputClass}
           />
         </div>
 
-        <div>
-          <FormFieldLabel required>Email</FormFieldLabel>
+        <div className="flex flex-col gap-gutter-xs">
+          {fieldLabel("Email")}
           <input
             type="email"
             name="email"
             value={formData.email}
             onChange={handleChange}
             required
+            className={inputClass}
+            placeholder={isEditorial ? "alex@company.com" : undefined}
           />
         </div>
 
-        <div>
-          <FormFieldLabel required>Message</FormFieldLabel>
+        <div className="flex flex-col gap-gutter-xs">
+          {fieldLabel("Project brief")}
           <textarea
             name="message"
             value={formData.message}
             onChange={handleChange}
             required
+            rows={isEditorial ? 4 : undefined}
+            className={isEditorial ? "bp-input min-h-[120px] resize-y" : undefined}
+            placeholder={isEditorial ? "Tell us about your goals and timeline…" : undefined}
           />
         </div>
 
-        <div className={isPopup ? "flex justify-center pt-1" : "mx-auto flex w-[50%] items-center justify-center"}>
-          <Button type="submit" disabled={loading} title={loading ? "Sending..." : "Submit!"} />
+        <div className={isEditorial ? "flex justify-center pt-gutter-xs" : isPopup ? "flex justify-center pt-1" : "mx-auto flex w-[50%] items-center justify-center"}>
+          {isEditorial ? (
+            <button
+              type="submit"
+              disabled={loading}
+              className="inline-flex items-center justify-center rounded-full bg-pill-surface px-gutter-xl py-3.5 font-body text-label-pill uppercase text-pill-ink transition-transform hover:scale-[1.01] disabled:opacity-60"
+            >
+              {loading ? "Sending…" : "Send enquiry"}
+            </button>
+          ) : (
+            <Button type="submit" disabled={loading} title={loading ? "Sending..." : "Submit!"} />
+          )}
         </div>
       </form>
     </div>

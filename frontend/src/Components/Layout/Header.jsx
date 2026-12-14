@@ -1,150 +1,101 @@
-import React, { useState } from "react";
-import { NavLink } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
-import Button from "../UI/Button";
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import BluePeakLogo from "../public/BluePeakLogo";
+import { MaterialIcon } from "../public/SiteShell";
 
 const navItems = [
-  { name: "Home", path: "/" },
-  { name: "About", path: "/about-us" },
-  { name: "Projects", path: "/projects" },
-  { name: "Services", path: "/services" },
-  { name: "Blog", path: "/blogs" },
-  { name: "Contact", path: "/contact" },
+  { num: "001", name: "About Us", path: "/about-us" },
+  { num: "002", name: "Services", path: "/services" },
+  { num: "003", name: "Projects", path: "/projects" },
+  { num: "004", name: "Contact Us", path: "/contact" },
 ];
 
-const Header = () => {
+export default function Header() {
   const [open, setOpen] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    setOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   return (
-    <header className="w-full flex justify-center">
+    <>
+      <header className={`sticky top-0 border-b border-outline-subtle bg-obsidian/90 backdrop-blur-md ${open ? "z-[60]" : "z-40"}`}>
+        <div className="mx-auto flex h-20 max-w-site items-center justify-between px-gutter-md md:px-page-margin">
+          <Link to="/" className="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-accent">
+            <BluePeakLogo gradId="bp-grad-header" />
+          </Link>
+
+          <button
+            id="menu-toggle-btn"
+            type="button"
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={open}
+            aria-controls="site-nav-overlay"
+            onClick={() => setOpen((v) => !v)}
+            className="group inline-flex h-11 w-11 flex-col items-center justify-center gap-[5px] rounded-full bg-pill-surface text-pill-ink transition-transform duration-state-change ease-state-change hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-accent"
+          >
+            <span className="hamburger-line hamburger-line-1 block h-[1.5px] w-4 rounded-full bg-pill-ink" />
+            <span className="hamburger-line hamburger-line-2 block h-[1.5px] w-3 rounded-full bg-pill-ink group-hover:w-4" />
+            <span className="hamburger-line hamburger-line-3 block h-[1.5px] w-4 rounded-full bg-pill-ink" />
+          </button>
+        </div>
+      </header>
+
       <div
-        className="
-        w-[75px] md:w-[83%] lg:w-[60%] max-w-[1200px]
-        flex items-center justify-between
-        md:max-[936px]:w-auto md:max-[936px]:max-w-[95%] md:max-[936px]:justify-center md:max-[936px]:gap-3
-        py-4 px-6 my-4
-        md:max-[936px]:px-4 md:max-[936px]:py-3
-        rounded-full flex
-        bg-[#1e293b]/60
-        backdrop-blur-md
-        border border-white/10
-        shadow-[0_0_25px_rgba(59,130,246,0.15)]
-        fixed z-50 isolate right-10 md:right-auto mx-auto
-        "
+        id="site-nav-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-hidden={!open}
+        className={`nav-overlay fixed inset-0 z-50 flex flex-col justify-between bg-obsidian/95 p-gutter-md pt-28 md:p-gutter-xl md:pt-28 ${open ? "is-open" : ""}`}
       >
-        <nav className="hidden md:flex gap-2 md:max-[936px]:gap-1 relative dm-sans min-w-0">
-          {navItems.map((item) => (
+        <div className="menu-stagger menu-stagger-1 mx-auto hidden h-0 w-full max-w-site items-center justify-between">
+          <BluePeakLogo gradId="bp-grad-nav" showWordmark />
+        </div>
+
+        <nav
+          aria-label="Full screen navigation"
+          className="menu-stagger menu-stagger-2 mx-auto my-auto w-full max-w-site border-b border-t border-outline-subtle py-gutter-lg"
+        >
+          {navItems.map((item, i) => (
             <NavLink
               key={item.path}
               to={item.path}
+              onClick={() => setOpen(false)}
               className={({ isActive }) =>
-                `relative shrink-0 whitespace-nowrap px-4 py-2 md:max-[936px]:px-2.5 md:max-[936px]:py-1.5 md:max-[936px]:text-sm rounded-full transition ${
-                  isActive ? "text-black" : "text-white"
+                `menu-stagger menu-stagger-${i + 2} group flex items-center justify-between gap-gutter-md border-b border-outline-subtle py-gutter-lg last:border-b-0 ${
+                  isActive ? "text-violet-accent" : "text-ink-primary hover:text-violet-accent"
                 }`
               }
             >
-              {({ isActive }) => (
-                <>
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-pill"
-                      initial={false}
-                      transition={{
-                        type: "spring",
-                        stiffness: 120,
-                        damping: 20,
-                      }}
-                      className="absolute inset-0 bg-yellow-400 rounded-full -z-10"
-                    />
-                  )}
+              <span className="flex items-baseline gap-gutter-md">
+                <span className="font-mono text-mono-xs text-brand-cyan">{item.num}</span>
+                <span className="font-display text-display-lg-mobile md:text-display-lg transition-colors">
                   {item.name}
-                </>
-              )}
+                </span>
+              </span>
+              <MaterialIcon
+                name="arrow_forward"
+                className="text-[24px] text-ink-muted transition-transform duration-state-change group-hover:translate-x-1 group-hover:text-violet-accent"
+              />
             </NavLink>
           ))}
         </nav>
 
-        <div className="hidden shrink-0 md:block">
-          <NavLink to="/contact">
-            <Button
-              title="Book a Free Call"
-              onClick={() =>
-                window.open(
-                  "https://calendly.com/thebluepeakstudio/30min",
-                  "_blank",
-                  "noopener,noreferrer"
-                )
-              }
-              className="hero-primary-btn md:max-[936px]:!px-5 md:max-[936px]:!py-2 md:max-[936px]:!text-sm md:max-[936px]:!border-[3px]"
-            />
-          </NavLink>
-        </div>
-
-        <div
-          className="md:hidden flex flex-col gap-1.5 cursor-pointer"
-          onClick={() => setOpen(!open)}
-        >
-          <motion.span
-            animate={open ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }}
-            transition={{ duration: 0.3 }}
-            className="w-6 h-[2px] bg-white block"
-          />
-          <motion.span
-            animate={open ? { opacity: 0 } : { opacity: 1 }}
-            transition={{ duration: 0.3 }}
-            className="w-6 h-[2px] bg-white block"
-          />
-          <motion.span
-            animate={open ? { rotate: -45, y: -6 } : { rotate: 0, y: 0 }}
-            transition={{ duration: 0.3 }}
-            className="w-6 h-[2px] bg-white block"
-          />
+        <div className="menu-stagger menu-stagger-6 mx-auto flex w-full max-w-site flex-col gap-gutter-sm border-t border-outline-subtle pt-gutter-lg sm:flex-row sm:items-center sm:justify-between">
+          <span className="font-mono text-mono-xs uppercase text-ink-secondary">
+            WEBSITES · CUSTOM SOFTWARE · BUSINESS SYSTEMS
+          </span>
+          <span className="font-mono text-mono-xs text-ink-muted">© {new Date().getFullYear()} BLUEPEAK STUDIO</span>
         </div>
       </div>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: -30, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -30, scale: 0.95 }}
-            transition={{ duration: 0.35, ease: "easeInOut" }}
-            className="
-            fixed top-[90px]
-            w-[90%] max-w-[1200px]
-           -translate-x-1/2
-            bg-[#1e293b]/80
-            backdrop-blur-md
-            border border-white/10
-            rounded-2xl
-            p-6
-            flex flex-col gap-4
-            z-40 isolate
-            "
-          >
-            {navItems.map((item) => (
-              <NavLink
-                key={item.path}
-                to={item.path}
-                onClick={() => setOpen(false)}
-                className={({ isActive }) =>
-                  `px-4 py-3 rounded-lg transition ${
-                    isActive ? "bg-yellow-400 text-black" : "text-white hover:bg-white/10"
-                  }`
-                }
-              >
-                {item.name}
-              </NavLink>
-            ))}
-
-            <NavLink to="/contact" onClick={() => setOpen(false)}>
-              <Button title={"Let's Talk"} />
-            </NavLink>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </header>
+    </>
   );
-};
-
-export default Header;
+}

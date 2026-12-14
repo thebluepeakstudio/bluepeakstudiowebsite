@@ -1,12 +1,22 @@
-import PageHero from "../../Layout/PageHero";
+import { SiteContainer } from "../../public/SiteShell";
 
-const Hero = () => {
+export default function Hero() {
   return (
-    <PageHero
-      title="Services"
-      description="We build websites that grow your brand and custom software that runs your business. Every project combines modern design, solid engineering, and a clear focus on outcomes — whether you need a high-converting site, an admin panel, or a full web application."
-    />
+    <section className="hero-glow border-b border-outline-subtle bg-obsidian py-section-md">
+      <SiteContainer className="flex flex-col gap-gutter-lg">
+        <div className="grid grid-cols-1 items-end gap-gutter-lg lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h1 className="text-balance font-display text-display-lg-mobile uppercase tracking-tight text-ink-primary md:text-hero-xl">
+              Our studio services
+            </h1>
+          </div>
+          <div className="lg:col-span-5 lg:pb-2">
+            <p className="max-w-md font-body text-body-md text-pretty text-ink-secondary lg:ml-auto">
+              From high-performance websites to custom full-stack software — we ship production systems end to end with your existing content and stack preferences.
+            </p>
+          </div>
+        </div>
+      </SiteContainer>
+    </section>
   );
-};
-
-export default Hero;
+}

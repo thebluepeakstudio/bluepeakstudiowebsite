@@ -1,127 +1,61 @@
-import React, { useEffect, useRef, useState } from 'react';
-import Button from '../../UI/Button';
-import { imageKitUrl } from '../../../utils/imageKit';
-import './Hero.css';
+import { Link } from "react-router-dom";
+import { projects } from "../../../data/projects";
+import { PillButton, SiteContainer } from "../../public/SiteShell";
 
-const Hero = () => {
-  const heroRef = useRef(null);
-  const [counts, setCounts] = useState({ projects: 0, satisfaction: 0, lift: 0 });
+const ORBIT_COUNT = 6;
+const CARD_TILTS = [-6, 5, -4, 7, -5, 4];
 
-  const words = ["Build", "Automate", "Elevate"];
-  const [index, setIndex] = useState(0);
-  const [subIndex, setSubIndex] = useState(0);
-  const [reverse, setReverse] = useState(false);
+const orbitImages = projects.filter((p) => p.img).slice(0, ORBIT_COUNT);
 
-  // Typewriter Logic remains the same...
-  useEffect(() => {
-    if (subIndex === words[index].length + 1 && !reverse) {
-      setTimeout(() => setReverse(true), 1500);
-      return;
-    }
-    if (subIndex === 0 && reverse) {
-      setReverse(false);
-      setIndex((prev) => (prev + 1) % words.length);
-      return;
-    }
-    const timeout = setTimeout(() => {
-      setSubIndex((prev) => prev + (reverse ? -1 : 1));
-    }, reverse ? 75 : 150);
-    return () => clearTimeout(timeout);
-  }, [subIndex, index, reverse]);
-
-  // Refined Reveal Logic
-  useEffect(() => {
-    // Small timeout ensures the browser has painted the initial CSS state
-    const timer = setTimeout(() => {
-      if (heroRef.current) {
-        heroRef.current.classList.add('active');
-      }
-    }, 100);
-
-    // Stats Counter
-    const countDuration = 2000;
-    const totalFrames = Math.round(countDuration / (1000 / 60));
-    let frame = 0;
-    const countInterval = setInterval(() => {
-      frame++;
-      const progress = (t => t * (2 - t))(frame / totalFrames);
-      setCounts({
-        projects: Math.floor(progress * 5),
-        satisfaction: Math.floor(progress * 100),
-        lift: Math.floor(progress * 3)
-      });
-      if (frame === totalFrames) clearInterval(countInterval);
-    }, 1000 / 60);
-
-    return () => {
-      clearTimeout(timer);
-      clearInterval(countInterval);
-    };
-  }, []);
-
+export default function Hero() {
   return (
-    <section className="hero-container">
-      <div className="hero-content-wrapper" ref={heroRef}>
-        <div className="hero-left">
-          <div className="badge-reveal-wrapper">
-            <span className="hero-badge">Web & Software Studio</span>
+    <section className="relative flex h-[calc(100dvh-5rem)] items-center justify-center overflow-hidden border-b border-outline-subtle hero-glow">
+      <SiteContainer className="relative z-10 flex h-full flex-col items-center justify-center text-center">
+        <div className="pointer-events-none absolute top-1/2 left-1/2 z-0 block hero-orbit-stage" aria-hidden="true">
+          <div className="hero-orbit-ring">
+            {orbitImages.map((project, i) => {
+              const angle = (360 / ORBIT_COUNT) * i - 90;
+              const tilt = CARD_TILTS[i % CARD_TILTS.length];
+              return (
+                <div
+                  key={`${project.title}-${i}`}
+                  className="hero-orbit-slot"
+                  style={{ "--orbit-angle": `${angle}deg` }}
+                >
+                  <div className="hero-orbit-slot-inner">
+                    <div className="hero-orbit-card-counter">
+                      <div
+                        className="hero-orbit-card overflow-hidden rounded-card border border-outline-subtle shadow-xl"
+                        style={{ transform: `rotate(${tilt}deg)` }}
+                      >
+                        <img src={project.img} alt="" className="h-full w-full object-cover" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
+        </div>
 
-          <h1 className="hero-headline">
-            We <span className="typewriter-box">
-              <span className="accent">
-                {words[index].substring(0, subIndex)}
-              </span>
-              <span className="cursor">|</span>
+        <div className="relative z-10 mx-auto flex max-w-xl flex-col items-center gap-gutter-md md:gap-gutter-lg">
+          <h1 className="hero-zoom-in flex flex-col items-center font-display text-hero-xl-mobile uppercase tracking-tight text-ink-primary md:text-hero-xl">
+            <span className="whitespace-nowrap">WE BUILD</span>
+            <span className="font-expressive my-1 text-[48px] font-normal lowercase italic leading-none tracking-normal text-ink-primary md:text-[88px]">
+              digital
             </span>
-            <br />
-            digital impact.
+            <span>SYSTEMS</span>
           </h1>
-
-          <p className="hero-sub">
-            We build websites that grow your brand and custom software that runs your business —
-            from admin panels and CRMs to web apps your team uses every day.
+          <p className="hero-sub-in max-w-md font-mono text-mono-xs uppercase text-pretty text-ink-secondary">
+            WEBSITES · CUSTOM SOFTWARE · BUSINESS SYSTEMS
           </p>
-
-          <div className="hero-cta-wrapper">
-            <Button
-              title="Book a Free Call"
-              onClick={() => window.open('https://calendly.com/thebluepeakstudio/30min', '_blank', 'noopener,noreferrer')}
-              className="hero-primary-btn"
-            />
-          </div>
-
-          <div className="hero-stats-row">
-            <div className="stat-item">
-              <h3>{counts.projects}+</h3>
-              <p>Projects</p>
-            </div>
-            <div className="stat-item">
-              <h3>{counts.satisfaction}%</h3>
-              <p>Satisfaction</p>
-            </div>
-            <div className="stat-item">
-              <h3>{counts.lift}x</h3>
-              <p>Avg. Lift</p>
-            </div>
+          <div className="hero-sub-in pt-gutter-xs">
+            <Link to="/contact">
+              <PillButton>Get in touch</PillButton>
+            </Link>
           </div>
         </div>
-
-        <div className="hero-right">
-          <div className="hero-logo-glow">
-            <img 
-              src={imageKitUrl("https://ik.imagekit.io/bluepeakstudio/BluePeak%20Studio/BPS.png?updatedAt=1773667763921", 400)} 
-              alt="BluePeak Studio Logo"
-              width={400}
-              height={400}
-              fetchPriority="high"
-              decoding="async"
-            />
-          </div>
-        </div>
-      </div>
+      </SiteContainer>
     </section>
   );
-};
-
-export default Hero;
+}

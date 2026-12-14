@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
 
 @import "./tailwind.css";
+@import "./styles/public-site.css";
 
 @font-face {
   font-family: "azonix";
@@ -25,7 +26,7 @@
 
 
 body {
-  background: #050816;
+  background: #f6f4ef;
 }
 
 /* index.css */
