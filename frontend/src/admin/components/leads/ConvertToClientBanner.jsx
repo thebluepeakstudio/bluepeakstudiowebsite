@@ -32,8 +32,8 @@ export default function ConvertToClientBanner({ lead, onConverted }) {
   };
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-admin-primary/30 bg-blue-50 px-4 py-3">
-      <p className="text-sm text-admin-text">This lead is won. Convert it to a client record.</p>
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-violet-accent/20 bg-violet-glow px-4 py-3">
+      <p className="font-body text-body-sm text-ink-primary">This lead is won. Convert it to a client record.</p>
       <Button onClick={handleConvert}>Convert to Client</Button>
     </div>
   );

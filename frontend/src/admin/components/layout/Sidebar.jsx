@@ -14,12 +14,9 @@ import {
 } from "lucide-react";
 import { adminPath, adminHome, PUBLIC_SITE_URL } from "../../utils/adminPaths";
 
-const LOGO_URL =
-  "https://ik.imagekit.io/bluepeakstudio/BluePeak%20Studio/BPS.png?updatedAt=1773667763921";
-
 const navGroups = [
   {
-    title: "Overview",
+    title: null,
     items: [{ to: adminHome(), icon: LayoutDashboard, label: "Dashboard", end: true }],
   },
   {
@@ -49,6 +46,30 @@ const navGroups = [
   },
 ];
 
+function BrandMark() {
+  return (
+    <svg width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="bp-admin-side" x1="8" y1="56" x2="54" y2="10" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#1D2B8C" />
+          <stop offset="100%" stopColor="#1DB6F2" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M12 52C12 40 22 30 34 26C41 23.5 44 19 42 14C39 10 30 10 20 12V24C26 20 33 19 35 22C36.5 24 31 28 24 33C17 38 12 45 12 52Z"
+        fill="url(#bp-admin-side)"
+      />
+      <path
+        d="M16 52H36C44 52 49 46 49 39C49 34 45 30 39 29L33 34C38 35 41 37 41 40C41 43 38 45 33 45H22L16 52Z"
+        fill="url(#bp-admin-side)"
+      />
+      <rect x="44" y="12" width="6" height="6" rx="1.2" fill="#1DB6F2" />
+      <rect x="52" y="16" width="5" height="5" rx="1" fill="#1DB6F2" />
+      <rect x="47" y="21" width="5" height="5" rx="1" fill="#1DB6F2" />
+    </svg>
+  );
+}
+
 function NavItem({ to, icon: Icon, label, end, onClose }) {
   return (
     <NavLink
@@ -56,28 +77,17 @@ function NavItem({ to, icon: Icon, label, end, onClose }) {
       end={end}
       onClick={onClose}
       className={({ isActive }) =>
-        `group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200 ${
+        `flex items-center gap-gutter-sm rounded-full px-gutter-md py-2.5 font-body text-body-sm transition-colors duration-state-change ${
           isActive
-            ? "bg-blue-500/15 text-white shadow-sm ring-1 ring-blue-400/20"
-            : "text-slate-400 hover:bg-white/5 hover:text-slate-100"
+            ? "bg-pill-surface font-semibold text-pill-ink"
+            : "font-medium text-ink-secondary hover:bg-obsidian-elevated hover:text-ink-primary"
         }`
       }
     >
       {({ isActive }) => (
         <>
-          <span
-            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors ${
-              isActive
-                ? "bg-blue-500/25 text-blue-300"
-                : "bg-white/5 text-slate-400 group-hover:bg-white/10 group-hover:text-slate-200"
-            }`}
-          >
-            <Icon size={17} strokeWidth={isActive ? 2.25 : 2} />
-          </span>
+          <Icon size={18} strokeWidth={isActive ? 2.25 : 2} aria-hidden="true" />
           <span className="truncate">{label}</span>
-          {isActive && (
-            <span className="ml-auto h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400" aria-hidden="true" />
-          )}
         </>
       )}
     </NavLink>
@@ -98,64 +108,60 @@ export default function Sidebar({ open, onClose }) {
     <>
       {open && (
         <div
-          className="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 bg-ink-primary/30 backdrop-blur-sm lg:hidden"
           onClick={onClose}
           aria-hidden="true"
         />
       )}
       <aside
-        className={`admin-sidebar fixed left-0 top-0 z-50 flex h-screen w-[17.5rem] flex-col border-r border-slate-800/80 bg-slate-950 transition-transform duration-300 ease-out lg:translate-x-0 ${
+        className={`admin-sidebar fixed left-0 top-0 z-50 flex h-screen w-64 flex-col justify-between border-r border-outline-subtle bg-obsidian-card transition-transform duration-300 ease-out lg:translate-x-0 ${
           open ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         }`}
       >
-        <div className="relative flex h-16 shrink-0 items-center justify-between border-b border-slate-800/80 px-5">
-          <div className="flex min-w-0 items-center gap-3">
-            <img
-              src={LOGO_URL}
-              alt=""
-              className="h-9 w-9 shrink-0 rounded-lg bg-white/10 object-contain p-1 ring-1 ring-white/10"
-            />
-            <div className="min-w-0">
-              <p className="truncate text-sm font-bold text-white">BluePeak Studio</p>
-              <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
-                Admin
-              </p>
+        <div className="flex flex-col gap-gutter-lg p-gutter-lg">
+          <div className="flex items-center justify-between gap-gutter-sm">
+            <div className="inline-flex min-w-0 items-center gap-gutter-sm">
+              <BrandMark />
+              <span className="flex min-w-0 flex-col leading-tight">
+                <span className="truncate font-body text-body-lg font-bold text-violet-accent">BluePeak</span>
+                <span className="font-body text-body-sm font-medium text-ink-muted">Admin</span>
+              </span>
             </div>
+            <button
+              type="button"
+              onClick={onClose}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-obsidian-elevated text-ink-primary lg:hidden"
+              aria-label="Close menu"
+            >
+              <X size={18} />
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-white/10 hover:text-white lg:hidden"
-            aria-label="Close menu"
-          >
-            <X size={20} />
-          </button>
-        </div>
 
-        <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
-          {navGroups.map((group) => (
-            <div key={group.title}>
-              <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
-                {group.title}
-              </p>
-              <div className="space-y-0.5">
+          <nav aria-label="Admin navigation" className="flex flex-col gap-gutter-lg">
+            {navGroups.map((group) => (
+              <div key={group.title || "overview"} className="flex flex-col gap-gutter-xs">
+                {group.title ? (
+                  <span className="px-gutter-md font-body text-body-sm font-semibold text-ink-muted">
+                    {group.title}
+                  </span>
+                ) : null}
                 {group.items.map((item) => (
                   <NavItem key={item.to} {...item} onClose={onClose} />
                 ))}
               </div>
-            </div>
-          ))}
-        </nav>
+            ))}
+          </nav>
+        </div>
 
-        <div className="shrink-0 border-t border-slate-800/80 p-4">
+        <div className="border-t border-outline-subtle p-gutter-lg">
           <a
             href={PUBLIC_SITE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-400 transition-colors hover:bg-white/5 hover:text-slate-200"
+            className="flex items-center justify-between rounded-full px-gutter-md py-2 font-body text-body-sm font-medium text-ink-secondary transition-colors duration-state-change hover:bg-obsidian-elevated hover:text-ink-primary"
           >
-            <ExternalLink size={16} />
-            View website
+            <span>View website</span>
+            <ExternalLink size={16} aria-hidden="true" />
           </a>
         </div>
       </aside>

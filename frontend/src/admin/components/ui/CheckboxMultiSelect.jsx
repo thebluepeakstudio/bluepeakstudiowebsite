@@ -34,17 +34,17 @@ export default function CheckboxMultiSelect({
           return (
             <label
               key={option}
-              className={`flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2.5 text-sm transition-colors ${
+              className={`flex cursor-pointer items-center gap-2.5 rounded-card border px-3 py-2.5 text-sm transition-colors ${
                 checked
-                  ? "border-admin-primary bg-blue-50 text-admin-primary"
-                  : "border-admin-border bg-admin-surface hover:border-blue-200 hover:bg-admin-muted/30"
+                  ? "border-violet-accent bg-violet-glow text-violet-accent"
+                  : "border-outline-subtle bg-obsidian-card hover:border-violet-accent/40 hover:bg-obsidian-elevated/40"
               }`}
             >
               <input
                 type="checkbox"
                 checked={checked}
                 onChange={() => toggle(option)}
-                className="h-4 w-4 shrink-0 rounded border-admin-border text-admin-primary focus:ring-blue-200"
+                className="h-4 w-4 shrink-0 rounded border-outline-subtle text-violet-accent focus:ring-violet-glow"
               />
               <span>{option}</span>
             </label>

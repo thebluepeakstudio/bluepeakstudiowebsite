@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 
 Disallow: /admin-panel/
+Disallow: /testimonial
 
 Sitemap: https://bluepeakstudio.in/sitemap.xml

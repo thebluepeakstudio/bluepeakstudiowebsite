@@ -44,7 +44,7 @@ function PasswordField({ value, onChange, id = "admin-password" }) {
           required
           autoComplete="current-password"
           placeholder="Enter your password"
-          className="admin-login-input w-full rounded-xl border border-admin-border bg-white/80 py-3 pl-4 pr-11 text-sm text-admin-text shadow-sm backdrop-blur-sm transition-all placeholder:text-slate-400 focus:border-admin-primary focus:outline-none focus:ring-4 focus:ring-blue-500/10"
+          className="admin-login-input w-full rounded-full border border-outline-subtle bg-white/80 py-3 pl-4 pr-11 text-sm text-ink-primary shadow-sm backdrop-blur-sm transition-all placeholder:text-ink-muted focus:border-violet-accent focus:outline-none focus:ring-4 focus:ring-violet-glow"
         />
         <button
           type="button"
@@ -234,7 +234,7 @@ export default function Login() {
                   required
                   autoComplete="email"
                   placeholder="Enter your email"
-                  className="admin-login-input w-full rounded-xl border border-admin-border bg-white py-3 px-4 text-sm text-admin-text shadow-sm transition-all placeholder:text-slate-400 focus:border-admin-primary focus:outline-none focus:ring-4 focus:ring-blue-500/10"
+                  className="admin-login-input w-full rounded-full border border-outline-subtle bg-white py-3 px-4 text-sm text-ink-primary shadow-sm transition-all placeholder:text-ink-muted focus:border-violet-accent focus:outline-none focus:ring-4 focus:ring-violet-glow"
                 />
               </div>
 

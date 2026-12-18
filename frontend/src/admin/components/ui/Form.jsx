@@ -2,7 +2,7 @@ import Button from "./Button";
 import { RequiredMark } from "./Input";
 
 const fieldClass =
-  "w-full rounded-xl border border-admin-border/80 bg-white px-3 py-2.5 text-sm shadow-sm shadow-slate-200/20 transition-all focus:border-admin-primary focus:outline-none focus:ring-2 focus:ring-blue-100/80 disabled:cursor-not-allowed disabled:bg-admin-muted disabled:text-admin-textMuted";
+  "w-full rounded-full border border-outline-subtle bg-obsidian-card px-4 py-2.5 font-body text-body-sm text-ink-primary transition-colors duration-state-change focus:border-violet-accent focus:outline-none focus:ring-2 focus:ring-violet-glow disabled:cursor-not-allowed disabled:bg-obsidian-elevated disabled:text-ink-muted";
 
 export function Form({ id, onSubmit, children, className = "", ...props }) {
   return (
@@ -17,17 +17,17 @@ export function FormSection({ title, description, children, variant = "default",
 
   return (
     <section
-      className={`rounded-xl border border-admin-border p-4 sm:p-5 ${
-        isMuted ? "bg-admin-muted/40" : "bg-admin-muted/20"
+      className={`rounded-card border border-outline-subtle p-4 sm:p-5 ${
+        isMuted ? "bg-obsidian-elevated/50" : "bg-obsidian-elevated/20"
       } ${className}`}
     >
       {(title || description) && (
-        <div className="mb-4 border-b border-admin-border pb-3">
+        <div className="mb-4 border-b border-outline-subtle pb-3">
           {title && (
-            <h3 className="text-base font-bold tracking-tight text-admin-text">{title}</h3>
+            <h3 className="font-body text-body-md font-bold tracking-tight text-ink-primary">{title}</h3>
           )}
           {description && (
-            <p className="mt-1 text-sm leading-relaxed text-admin-textMuted">{description}</p>
+            <p className="mt-1 font-body text-body-sm leading-relaxed text-ink-muted">{description}</p>
           )}
         </div>
       )}
@@ -47,7 +47,7 @@ export function FormGrid({ cols = 2, children, className = "" }) {
 }
 
 export function FormDivider() {
-  return <hr className="border-admin-border" />;
+  return <hr className="border-outline-subtle" />;
 }
 
 export function FormFooter({
@@ -61,7 +61,7 @@ export function FormFooter({
 }) {
   return (
     <div
-      className={`-mx-4 border-t border-admin-border bg-admin-surface px-4 py-4 sm:-mx-5 sm:px-5 ${className}`}
+      className={`-mx-4 border-t border-outline-subtle bg-obsidian-card px-4 py-4 sm:-mx-5 sm:px-5 ${className}`}
     >
       <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
         {children ?? (
@@ -84,17 +84,17 @@ export function FormFooter({
 export function FormCheckbox({ label, description, checked, onChange, children }) {
   return (
     <div className="space-y-4">
-      <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-admin-border bg-admin-surface p-3 transition-colors hover:bg-admin-muted/50">
+      <label className="flex cursor-pointer items-start gap-3 rounded-card border border-outline-subtle bg-obsidian-card p-3 transition-colors hover:bg-obsidian-elevated/50">
         <input
           type="checkbox"
           checked={checked}
           onChange={onChange}
-          className="mt-0.5 h-4 w-4 shrink-0 rounded border-admin-border text-admin-primary focus:ring-blue-200"
+          className="mt-0.5 h-4 w-4 shrink-0 rounded border-outline-subtle text-violet-accent focus:ring-violet-glow"
         />
         <span className="min-w-0">
-          <span className="block text-sm font-medium text-admin-text">{label}</span>
+          <span className="block font-body text-body-sm font-medium text-ink-primary">{label}</span>
           {description && (
-            <span className="mt-0.5 block text-xs leading-relaxed text-admin-textMuted">{description}</span>
+            <span className="mt-0.5 block font-body text-xs leading-relaxed text-ink-muted">{description}</span>
           )}
         </span>
       </label>
@@ -105,9 +105,9 @@ export function FormCheckbox({ label, description, checked, onChange, children }
 
 export function FormFileInput({ label, required, accept, onChange, className = "", multiple, ...props }) {
   return (
-    <div className={className}>
+    <div className={`flex min-w-0 flex-col ${className}`}>
       {label && (
-        <label className="mb-1 block text-sm font-medium text-admin-text">
+        <label className="mb-1.5 block min-h-[1.25rem] font-body text-body-sm font-medium leading-5 text-ink-primary">
           {label}
           {required && <RequiredMark />}
         </label>
@@ -117,7 +117,7 @@ export function FormFileInput({ label, required, accept, onChange, className = "
         accept={accept}
         multiple={multiple}
         onChange={onChange}
-        className={`${fieldClass} file:mr-3 file:rounded-md file:border-0 file:bg-admin-muted file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-admin-text hover:file:bg-admin-border`}
+        className="box-border h-[42px] w-full rounded-full border border-outline-subtle bg-obsidian-card px-3 py-0 font-body text-body-sm leading-[42px] text-ink-primary file:mr-3 file:h-8 file:rounded-full file:border-0 file:bg-obsidian-elevated file:px-3 file:text-xs file:font-medium file:text-ink-primary hover:file:bg-violet-glow"
         {...props}
       />
     </div>

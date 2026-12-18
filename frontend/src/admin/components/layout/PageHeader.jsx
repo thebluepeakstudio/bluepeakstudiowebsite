@@ -4,17 +4,17 @@ import { ChevronRight } from "lucide-react";
 export default function PageHeader({ title, description, action, className = "" }) {
   return (
     <div
-      className={`admin-page-header flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between ${className}`}
+      className={`admin-page-header flex flex-col gap-gutter-md sm:flex-row sm:items-center sm:justify-between ${className}`}
     >
-      <div className="min-w-0">
+      <div className="flex min-w-0 flex-col gap-gutter-xs">
         {title && (
-          <h2 className="text-xl font-bold tracking-tight text-admin-text sm:text-2xl">{title}</h2>
+          <h2 className="font-body text-display-lg-mobile font-bold text-ink-primary">{title}</h2>
         )}
         {description && (
-          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-admin-textMuted">{description}</p>
+          <p className="max-w-2xl font-body text-body-md text-ink-secondary">{description}</p>
         )}
       </div>
-      {action && <div className="shrink-0">{action}</div>}
+      {action && <div className="shrink-0 self-start sm:self-auto">{action}</div>}
     </div>
   );
 }
@@ -26,12 +26,10 @@ export function PageSection({ title, description, action, children, className = 
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
             {title && (
-              <h3 className="text-base font-semibold tracking-tight text-admin-text sm:text-lg">
-                {title}
-              </h3>
+              <h3 className="font-body text-body-lg font-bold text-ink-primary">{title}</h3>
             )}
             {description && (
-              <p className="mt-0.5 text-sm text-admin-textMuted">{description}</p>
+              <p className="mt-0.5 font-body text-body-sm text-ink-secondary">{description}</p>
             )}
           </div>
           {action && <div className="shrink-0">{action}</div>}
@@ -43,21 +41,17 @@ export function PageSection({ title, description, action, children, className = 
 }
 
 export function PageToolbar({ children, className = "" }) {
-  return (
-    <div className={`admin-toolbar ${className}`}>
-      {children}
-    </div>
-  );
+  return <div className={`admin-toolbar ${className}`}>{children}</div>;
 }
 
 export function LinkAction({ to, children }) {
   return (
     <Link
       to={to}
-      className="inline-flex items-center gap-1 text-sm font-medium text-admin-primary transition-colors hover:text-admin-primaryDark"
+      className="inline-flex shrink-0 items-center gap-gutter-xs font-body text-body-sm font-semibold text-violet-accent hover:underline"
     >
       {children}
-      <ChevronRight size={14} />
+      <ChevronRight size={16} aria-hidden="true" />
     </Link>
   );
 }

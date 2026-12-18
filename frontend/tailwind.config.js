@@ -9,13 +9,16 @@ export default {
     extend: {
       colors: {
         admin: {
-          primary: "#2563eb",
-          primaryDark: "#1d4ed8",
-          surface: "#ffffff",
-          muted: "#f1f5f9",
-          border: "#e2e8f0",
-          text: "#0f172a",
-          textMuted: "#64748b",
+          primary: "#1D2B8C",
+          primaryDark: "#16226F",
+          surface: "#FFFFFF",
+          muted: "#EDEAE3",
+          border: "#E2DFD7",
+          text: "#141726",
+          textMuted: "#5C6278",
+          secondary: "#474D66",
+          glow: "#E6F4FE",
+          canvas: "#F6F4EF",
         },
         obsidian: "#F6F4EF",
         "obsidian-elevated": "#EDEAE3",

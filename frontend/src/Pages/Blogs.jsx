@@ -60,6 +60,8 @@ export default function Blogs() {
     updateParams({ search: searchInput.trim(), page: "1" });
   };
 
+  const isFilteredView = page > 1 || Boolean(search) || Boolean(category);
+
   return (
     <>
       <PageMeta
@@ -67,6 +69,7 @@ export default function Blogs() {
         description="Practical guides on websites, custom software, SEO, and growing your business with technology — from BluePeak Studio."
         keywords="web development blog, custom software tips, business technology, BluePeak Studio blog"
         path="/blogs"
+        noindex={isFilteredView}
         breadcrumbs={buildBreadcrumbs([
           { name: "Home", path: "/" },
           { name: "Blog", path: "/blogs" },

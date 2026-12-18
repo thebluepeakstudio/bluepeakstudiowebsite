@@ -1,15 +1,15 @@
 export default function Tabs({ tabs, active, onChange }) {
   return (
-    <div className="flex flex-wrap gap-1 border-b border-admin-border">
+    <div className="flex flex-wrap gap-gutter-xs">
       {tabs.map((tab) => (
         <button
           key={tab.id}
           type="button"
           onClick={() => onChange(tab.id)}
-          className={`rounded-t-lg px-4 py-2.5 text-sm font-medium transition-colors ${
+          className={`rounded-full px-gutter-md py-2 font-body text-body-sm font-medium transition-colors duration-state-change ${
             active === tab.id
-              ? "border border-b-0 border-admin-border bg-admin-surface text-admin-primary"
-              : "text-admin-textMuted hover:bg-admin-muted/60 hover:text-admin-text"
+              ? "bg-pill-surface text-pill-ink"
+              : "text-ink-secondary hover:bg-obsidian-elevated hover:text-ink-primary"
           }`}
         >
           {tab.label}

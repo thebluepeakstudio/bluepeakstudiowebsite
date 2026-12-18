@@ -28,7 +28,7 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 
 const PageLoader = () => (
   <div className="flex min-h-[40vh] items-center justify-center">
-    <div className="h-8 w-8 animate-spin rounded-full border-2 border-blue-200 border-t-blue-600" />
+    <div className="h-8 w-8 animate-spin rounded-full border-2 border-outline-subtle border-t-violet-accent" />
   </div>
 );
 
@@ -56,8 +56,8 @@ function AdminHome() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-admin-muted">
-        <div className="h-10 w-10 animate-spin rounded-full border-2 border-blue-200 border-t-admin-primary" />
+      <div className="flex min-h-screen items-center justify-center bg-obsidian">
+        <div className="h-10 w-10 animate-spin rounded-full border-2 border-outline-subtle border-t-violet-accent" />
       </div>
     );
   }
@@ -79,15 +79,15 @@ export default function AdminApp() {
   return (
     <QueryClientProvider client={adminQueryClient}>
       <AuthProvider>
-      <div className="admin-panel min-h-screen bg-admin-muted text-admin-text">
+      <div className="admin-panel min-h-screen bg-obsidian font-body text-ink-primary">
         <Toaster
           position="top-center"
           containerStyle={{ top: 12 }}
           toastOptions={{
             style: {
-              background: "#fff",
-              color: "#0f172a",
-              border: "1px solid #e2e8f0",
+              background: "#FFFFFF",
+              color: "#141726",
+              border: "1px solid #E2DFD7",
             },
           }}
         />

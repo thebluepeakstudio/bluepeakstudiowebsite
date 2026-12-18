@@ -30,20 +30,20 @@ function KanbanCard({ lead, isDragging }) {
       style={style}
       {...listeners}
       {...attributes}
-      className={`cursor-grab rounded-lg border border-admin-border bg-admin-surface p-3 shadow-sm active:cursor-grabbing ${
+      className={`cursor-grab rounded-card border border-outline-subtle bg-obsidian-card p-3 active:cursor-grabbing ${
         isDragging ? "opacity-50" : ""
       }`}
     >
-      <p className="font-medium text-admin-text">{lead.fullName}</p>
-      {lead.companyName && <p className="text-xs text-admin-textMuted">{lead.companyName}</p>}
+      <p className="font-medium text-ink-primary">{lead.fullName}</p>
+      {lead.companyName && <p className="text-xs text-ink-muted">{lead.companyName}</p>}
       <div className="mt-2 flex flex-wrap gap-1">
         <Badge status={lead.priority}>{lead.priority}</Badge>
         {lead.estimatedProjectValue > 0 && (
-          <span className="text-xs text-admin-textMuted">{formatCurrency(lead.estimatedProjectValue)}</span>
+          <span className="text-xs text-ink-muted">{formatCurrency(lead.estimatedProjectValue)}</span>
         )}
       </div>
       {lead.nextFollowUpDate && (
-        <p className="mt-1 text-xs text-admin-textMuted">Follow-up: {formatDate(lead.nextFollowUpDate)}</p>
+        <p className="mt-1 text-xs text-ink-muted">Follow-up: {formatDate(lead.nextFollowUpDate)}</p>
       )}
     </div>
   );
@@ -55,13 +55,13 @@ function KanbanColumn({ stage, leads, onCardClick }) {
   return (
     <div
       ref={setNodeRef}
-      className={`flex w-[min(85vw,260px)] shrink-0 snap-center flex-col rounded-xl border bg-admin-muted/40 sm:min-w-[240px] sm:w-auto sm:flex-1 ${
-        isOver ? "border-admin-primary ring-2 ring-blue-100" : "border-admin-border"
+      className={`flex w-[min(85vw,260px)] shrink-0 snap-center flex-col rounded-card border bg-obsidian-elevated/40 sm:min-w-[240px] sm:w-auto sm:flex-1 ${
+        isOver ? "border-violet-accent ring-2 ring-violet-glow" : "border-outline-subtle"
       }`}
     >
-      <div className="border-b border-admin-border px-3 py-2">
-        <h3 className="text-sm font-semibold text-admin-text">{stage}</h3>
-        <span className="text-xs text-admin-textMuted">{leads.length}</span>
+      <div className="border-b border-outline-subtle px-3 py-2">
+        <h3 className="text-sm font-semibold text-ink-primary">{stage}</h3>
+        <span className="text-xs text-ink-muted">{leads.length}</span>
       </div>
       <div className="flex flex-1 flex-col gap-2 overflow-y-auto p-2" style={{ maxHeight: "65vh" }}>
         {leads.map((lead) => (

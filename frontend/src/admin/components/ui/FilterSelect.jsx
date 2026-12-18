@@ -8,7 +8,7 @@ export default function FilterSelect({ label, value, onChange, options, classNam
     <div className={`min-w-0 ${className}`}>
       {label && (
         <label
-          className={`block font-medium text-admin-textMuted ${
+          className={`block font-medium text-ink-muted ${
             compact ? "mb-0.5 text-[10px] uppercase tracking-wide" : "mb-1.5 text-xs"
           }`}
         >
@@ -18,10 +18,8 @@ export default function FilterSelect({ label, value, onChange, options, classNam
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={`w-full min-w-0 border border-admin-border/80 bg-white shadow-sm shadow-slate-200/20 transition-all focus:border-admin-primary focus:outline-none focus:ring-2 focus:ring-blue-100/80 ${
-          compact
-            ? "h-8 rounded-lg px-2 text-xs"
-            : "h-10 rounded-xl px-3 text-sm"
+        className={`w-full min-w-0 border border-outline-subtle bg-obsidian-card font-body text-ink-primary transition-colors duration-state-change focus:border-violet-accent focus:outline-none focus:ring-2 focus:ring-violet-glow ${
+          compact ? "h-8 rounded-full px-3 text-xs" : "h-10 rounded-full px-4 text-body-sm"
         }`}
       >
         {!hasEmptyOption && <option value="">All</option>}

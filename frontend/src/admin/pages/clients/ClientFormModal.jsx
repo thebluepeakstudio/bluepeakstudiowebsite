@@ -21,7 +21,7 @@ export default function ClientFormModal({ open, onClose, form, setForm, onSubmit
       size="lg"
     >
       <Form onSubmit={onSubmit}>
-        <FormSection title="Basic Details" description="Primary contact and account information.">
+        <FormSection>
           <FormGrid cols={2}>
             <Input
               label="Name"

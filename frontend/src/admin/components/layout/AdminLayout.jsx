@@ -45,16 +45,16 @@ export default function AdminLayout({ children }) {
   const title = resolveTitle(location.pathname);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[#f4f6f9]">
+    <div className="flex h-screen overflow-hidden bg-obsidian font-body text-ink-primary antialiased">
       <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden lg:ml-[17.5rem]">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden lg:ml-64">
         <Topbar
           onMenuClick={() => setSidebarOpen(true)}
           title={title}
           pathname={location.pathname}
         />
         <main className="admin-main min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
-          <div className="admin-content-inner mx-auto w-full max-w-[1600px] px-3 py-4 sm:px-5 sm:py-6 lg:px-8 lg:py-7">
+          <div className="admin-content-inner mx-auto flex w-full max-w-[1200px] flex-col gap-gutter-lg px-gutter-md py-gutter-md md:px-gutter-xl md:py-gutter-xl">
             {children ?? <Outlet />}
           </div>
         </main>

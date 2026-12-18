@@ -16,6 +16,10 @@ const {
   periodsFromStartToNow,
 } = require("../utils/recurringDates");
 
+/**
+ * Creates (or returns) a billing cycle for one period under the existing recurring Service.
+ * Never creates a new Service/project row — months live inside the parent service.
+ */
 const generateCycleForMonth = async (config, periodMonth, session = null) => {
   const serviceId = config.serviceId;
   const year = periodMonth.getFullYear();

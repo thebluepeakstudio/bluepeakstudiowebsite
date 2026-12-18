@@ -265,7 +265,7 @@ export default function ProjectFilesPanel({ projectId }) {
             }}
             className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-10 text-center transition-colors ${
               dragOver
-                ? "border-admin-primary bg-blue-50/50"
+                ? "border-violet-accent bg-violet-glow/50"
                 : "border-admin-border bg-admin-muted/30 hover:border-admin-primary/50 hover:bg-admin-muted/50"
             }`}
           >

@@ -2,7 +2,7 @@ import { Link, useParams, Navigate } from "react-router-dom";
 import { ArrowLeft, ExternalLink, Play } from "lucide-react";
 import PageMeta from "../Components/SEO/PageMeta";
 import PageContent from "../Components/Layout/PageContent";
-import { buildBreadcrumbs } from "../config/seo";
+import { buildBreadcrumbs, SITE_NAME, ORGANIZATION } from "../config/seo";
 import { getCaseStudyBySlug, getEmbedUrl } from "../data/projects";
 import "../Components/CaseStudy/case-study.css";
 
@@ -31,8 +31,32 @@ export default function CaseStudy() {
         description={caseStudy.overview || project.desc}
         path={`/projects/case-study/${project.slug}`}
         image={project.img}
+        imageAlt={`${project.title} — BluePeak Studio case study`}
         keywords={`${project.title}, custom software case study, BluePeak Studio, ${tags.join(", ")}`}
         breadcrumbs={breadcrumbs}
+        extraSchemas={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: project.title,
+            description: caseStudy.overview || project.desc,
+            image: project.img,
+            author: { "@type": "Organization", name: SITE_NAME },
+            publisher: {
+              "@type": "Organization",
+              name: SITE_NAME,
+              logo: {
+                "@type": "ImageObject",
+                url: ORGANIZATION.logo,
+              },
+            },
+            about: {
+              "@type": "Thing",
+              name: project.category,
+            },
+            keywords: tags.join(", "),
+          },
+        ]}
       />
 
       <PageContent className="case-study-page page-top">

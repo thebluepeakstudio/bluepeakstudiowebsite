@@ -213,7 +213,7 @@ export default function Expenses() {
         size="lg"
       >
         <Form onSubmit={handleSubmit}>
-          <FormSection title="Expense details">
+          <FormSection>
             <FormGrid cols={2}>
               <Input
                 label="Title"
@@ -235,11 +235,6 @@ export default function Expenses() {
                 onChange={(e) => setForm({ ...form, category: e.target.value })}
                 options={EXPENSE_CATEGORIES}
               />
-            </FormGrid>
-          </FormSection>
-
-          <FormSection title="Payment info">
-            <FormGrid cols={2}>
               <Input
                 label="Date"
                 type="date"
@@ -252,14 +247,11 @@ export default function Expenses() {
                 onChange={(e) => setForm({ ...form, paidVia: e.target.value })}
                 options={PAID_VIA}
               />
+              <FormFileInput
+                label="Receipt"
+                onChange={(e) => setForm({ ...form, receipt: e.target.files[0] })}
+              />
             </FormGrid>
-            <FormFileInput
-              label="Receipt"
-              onChange={(e) => setForm({ ...form, receipt: e.target.files[0] })}
-            />
-          </FormSection>
-
-          <FormSection title="Notes">
             <Textarea
               label="Additional notes"
               value={form.notes}

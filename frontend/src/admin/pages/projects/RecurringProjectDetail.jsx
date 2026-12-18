@@ -12,7 +12,6 @@ import {
 } from "../../api/services.api";
 import { getFreelancers } from "../../api/freelancers.api";
 import Button from "../../components/ui/Button";
-import Card from "../../components/ui/Card";
 import Badge from "../../components/ui/Badge";
 import Tabs from "../../components/ui/Tabs";
 import Table from "../../components/ui/Table";
@@ -44,8 +43,7 @@ import { adminPath } from "../../utils/adminPaths";
 const TABS_BASE = [
   { id: "template", label: "Template" },
   { id: "billing", label: "Invoices" },
-  { id: "payments", label: "Payment History" },
-  { id: "credit", label: "Prepaid Credit" },
+  { id: "payments", label: "Payments & Credit" },
   { id: "deliverables", label: "Cycle deliverables" },
   { id: "files", label: "Files" },
 ];
@@ -59,6 +57,10 @@ export default function RecurringProjectDetail({ projectId }) {
   const navigate = useNavigate();
   const [project, setProject] = useState(null);
   const [tab, setTab] = useState("template");
+
+  useEffect(() => {
+    if (tab === "credit") setTab("payments");
+  }, [tab]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [configForm, setConfigForm] = useState(null);
@@ -503,39 +505,45 @@ export default function RecurringProjectDetail({ projectId }) {
         </div>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-        <Card className="p-4">
-          <p className="text-xs text-admin-textMuted">Current Recurring Amount</p>
-          <p className="text-xl font-bold">
-            {formatCurrency(project.currentRecurringAmount ?? project.monthlyFee ?? project.monthlyClientAmount)}
-          </p>
-        </Card>
-        <Card className="p-4">
-          <p className="text-xs text-admin-textMuted">Next Billing Date</p>
-          <p className="text-xl font-bold">
-            {project.nextBillingDate ? formatDate(project.nextBillingDate) : "—"}
-          </p>
-        </Card>
-        <Card className="p-4">
-          <p className="text-xs text-admin-textMuted">Prepaid Credit</p>
-          <p className="text-xl font-bold">
-            {formatCurrency(project.prepaidCredit ?? project.wallet?.balance ?? 0)}
-          </p>
-        </Card>
-        <Card className="p-4">
-          <p className="text-xs text-admin-textMuted">Outstanding</p>
-          <p className="text-xl font-bold">
-            {formatCurrency(project.outstandingAmount ?? project.remainingAmount)}
-          </p>
-        </Card>
-        <Card className="p-4">
-          <p className="text-xs text-admin-textMuted">Total Paid</p>
-          <p className="text-xl font-bold">{formatCurrency(project.totalPaid ?? 0)}</p>
-        </Card>
-        <Card className="p-4">
-          <p className="text-xs text-admin-textMuted">Lifetime Revenue</p>
-          <p className="text-xl font-bold">{formatCurrency(project.lifetimeRevenue ?? 0)}</p>
-        </Card>
+      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+        {[
+          {
+            label: "Current Recurring Amount",
+            value: formatCurrency(
+              project.currentRecurringAmount ?? project.monthlyFee ?? project.monthlyClientAmount
+            ),
+          },
+          {
+            label: "Next Billing Date",
+            value: project.nextBillingDate ? formatDate(project.nextBillingDate) : "—",
+          },
+          {
+            label: "Prepaid Credit",
+            value: formatCurrency(project.prepaidCredit ?? project.wallet?.balance ?? 0),
+          },
+          {
+            label: "Outstanding",
+            value: formatCurrency(project.outstandingAmount ?? project.remainingAmount),
+          },
+          {
+            label: "Total Paid",
+            value: formatCurrency(project.totalPaid ?? 0),
+          },
+          {
+            label: "Lifetime Revenue",
+            value: formatCurrency(project.lifetimeRevenue ?? 0),
+          },
+        ].map((item) => (
+          <div
+            key={item.label}
+            className="rounded-card border border-outline-subtle bg-obsidian-card px-3 py-2.5"
+          >
+            <p className="text-[11px] font-medium leading-tight text-ink-muted">{item.label}</p>
+            <p className="mt-1 text-lg font-bold tabular-nums leading-tight text-ink-primary">
+              {item.value}
+            </p>
+          </div>
+        ))}
       </div>
 
       <Tabs tabs={tabs} active={tab} onChange={setTab} />
@@ -714,47 +722,49 @@ export default function RecurringProjectDetail({ projectId }) {
       )}
 
       {tab === "payments" && (
-        <Table
-          columns={[
-            {
-              key: "date",
-              label: "Date",
-              render: (r) => formatDate(r.paymentDate),
-            },
-            {
-              key: "amount",
-              label: "Amount",
-              render: (r) => formatCurrency(r.totalAmount),
-            },
-            { key: "method", label: "Method", render: (r) => r.method || "—" },
-            { key: "notes", label: "Notes", render: (r) => r.notes || "—" },
-            {
-              key: "allocations",
-              label: "Allocation Details",
-              render: (r) => (
-                <ul className="space-y-1 text-xs">
-                  {(r.allocations || []).map((row) => (
-                    <li key={row._id}>
-                      {row.targetTypeLabel}
-                      {row.periodLabel ? ` · ${row.periodLabel}` : ""}
-                      {": "}
-                      {formatCurrency(row.amount)}
-                    </li>
-                  ))}
-                </ul>
-              ),
-            },
-          ]}
-          data={project.paymentHistory || []}
-          emptyMessage="No payments recorded yet."
-        />
-      )}
-
-      {tab === "credit" && (
-        <WalletPanel
-          wallet={project.wallet}
-          onAllocate={() => setAllocateOpen(true)}
-        />
+        <div className="space-y-6">
+          <WalletPanel
+            wallet={project.wallet}
+            onAllocate={() => setAllocateOpen(true)}
+          />
+          <div className="space-y-3">
+            <h3 className="font-body text-body-md font-semibold text-ink-primary">Payment history</h3>
+            <Table
+              columns={[
+                {
+                  key: "date",
+                  label: "Date",
+                  render: (r) => formatDate(r.paymentDate),
+                },
+                {
+                  key: "amount",
+                  label: "Amount",
+                  render: (r) => formatCurrency(r.totalAmount),
+                },
+                { key: "method", label: "Method", render: (r) => r.method || "—" },
+                { key: "notes", label: "Notes", render: (r) => r.notes || "—" },
+                {
+                  key: "allocations",
+                  label: "Allocation Details",
+                  render: (r) => (
+                    <ul className="space-y-1 text-xs">
+                      {(r.allocations || []).map((row) => (
+                        <li key={row._id}>
+                          {row.targetTypeLabel}
+                          {row.periodLabel ? ` · ${row.periodLabel}` : ""}
+                          {": "}
+                          {formatCurrency(row.amount)}
+                        </li>
+                      ))}
+                    </ul>
+                  ),
+                },
+              ]}
+              data={project.paymentHistory || []}
+              emptyMessage="No payments recorded yet."
+            />
+          </div>
+        </div>
       )}
 
       {tab === "deliverables" && (

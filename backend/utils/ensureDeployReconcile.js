@@ -1,5 +1,6 @@
 const ensureDeprecatedFieldsDropped = require("./ensureDeprecatedFieldsDropped");
 const ensureLeadStagesMigrated = require("./ensureLeadStagesMigrated");
+const ensureDuplicateRecurringCollapsed = require("./ensureDuplicateRecurringCollapsed");
 const { reconcileAllCrmData } = require("./reconcileAllCrmData");
 const { runDaily } = require("../services/recurringBillingJob.service");
 
@@ -24,6 +25,17 @@ async function ensureDeployReconcile() {
 
   await ensureDeprecatedFieldsDropped();
   await ensureLeadStagesMigrated();
+
+  try {
+    const collapsed = await ensureDuplicateRecurringCollapsed();
+    if (collapsed.removedServices) {
+      console.log(
+        `[deploy-reconcile] Collapsed duplicate recurring services — groups: ${collapsed.collapsedGroups}, removed: ${collapsed.removedServices}`
+      );
+    }
+  } catch (err) {
+    console.error("[deploy-reconcile] Recurring duplicate collapse failed:", err.message);
+  }
 
   try {
     const billing = await runDaily();

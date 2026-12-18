@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Plus, Wallet } from "lucide-react";
 import {
@@ -62,7 +62,12 @@ export default function Freelancers() {
   const [outsourcedProjects, setOutsourcedProjects] = useState([]);
   const [deleteId, setDeleteId] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+  const [freelancerStep, setFreelancerStep] = useState(1);
   const debouncedSearch = useDebounce(search);
+
+  useEffect(() => {
+    if (modalOpen) setFreelancerStep(1);
+  }, [modalOpen]);
 
   const listParams = { search: debouncedSearch };
 
@@ -88,8 +93,22 @@ export default function Freelancers() {
     notes: form.notes,
   });
 
+  const closeFreelancerModal = () => {
+    setModalOpen(false);
+    setEditing(null);
+    setFreelancerStep(1);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (freelancerStep === 1) {
+      if (!form.name?.trim()) {
+        toast.error("Name is required");
+        return;
+      }
+      setFreelancerStep(2);
+      return;
+    }
     if (!form.skills?.length) {
       toast.error("Select at least one skill");
       return;
@@ -103,8 +122,7 @@ export default function Freelancers() {
         await createFreelancer(toPayload());
         toast.success("Freelancer added");
       }
-      setModalOpen(false);
-      setEditing(null);
+      closeFreelancerModal();
       refreshList();
     } catch (err) {
       toast.error(err.response?.data?.message || "Failed");
@@ -294,67 +312,113 @@ export default function Freelancers() {
 
       <Modal
         open={modalOpen}
-        onClose={() => {
-          setModalOpen(false);
-          setEditing(null);
-        }}
+        onClose={closeFreelancerModal}
         title={editing ? "Edit Freelancer" : "Add Freelancer"}
-        description="Add team members you outsource work to and track their skills."
+        description={
+          freelancerStep === 1
+            ? "Contact details for the freelancer."
+            : "Select the skills this freelancer can take on."
+        }
         size="lg"
       >
+        <div className="mb-gutter-md flex items-center gap-gutter-sm">
+          {[
+            { id: 1, label: "Contact details" },
+            { id: 2, label: "Skills" },
+          ].map((s, i, arr) => {
+            const active = freelancerStep === s.id;
+            const done = freelancerStep > s.id;
+            return (
+              <div key={s.id} className="flex min-w-0 flex-1 items-center gap-gutter-sm">
+                <div className="flex min-w-0 items-center gap-2">
+                  <span
+                    className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-body text-xs font-semibold ${
+                      active || done
+                        ? "bg-pill-surface text-pill-ink"
+                        : "bg-obsidian-elevated text-ink-muted"
+                    }`}
+                  >
+                    {s.id}
+                  </span>
+                  <span
+                    className={`truncate font-body text-body-sm ${
+                      active ? "font-semibold text-ink-primary" : "text-ink-muted"
+                    }`}
+                  >
+                    {s.label}
+                  </span>
+                </div>
+                {i < arr.length - 1 ? (
+                  <div className={`h-px flex-1 ${done ? "bg-violet-accent" : "bg-outline-subtle"}`} />
+                ) : null}
+              </div>
+            );
+          })}
+        </div>
+
         <Form onSubmit={handleSubmit}>
-          <FormSection title="Profile">
-            <Input
-              label="Name"
-              value={form.name}
-              onChange={(e) => setForm({ ...form, name: e.target.value })}
-              required
-            />
-            <SkillsMultiSelect
-              value={form.skills}
-              onChange={(skills) => setForm({ ...form, skills })}
-              required
-            />
-            <Select
-              label="Availability"
-              value={form.availabilityStatus}
-              onChange={(e) => setForm({ ...form, availabilityStatus: e.target.value })}
-              options={AVAILABILITY}
-            />
-          </FormSection>
-
-          <FormSection title="Contact">
-            <FormGrid cols={2}>
+          {freelancerStep === 1 ? (
+            <FormSection title="Contact details">
               <Input
-                label="Contact number"
-                value={form.contactNumber}
-                onChange={(e) => setForm({ ...form, contactNumber: e.target.value })}
+                label="Name"
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                required
               />
-              <Input
-                label="Email"
-                type="email"
-                value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
+              <FormGrid cols={2}>
+                <Input
+                  label="Contact number"
+                  value={form.contactNumber}
+                  onChange={(e) => setForm({ ...form, contactNumber: e.target.value })}
+                />
+                <Input
+                  label="Email"
+                  type="email"
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                />
+              </FormGrid>
+              <Select
+                label="Availability"
+                value={form.availabilityStatus}
+                onChange={(e) => setForm({ ...form, availabilityStatus: e.target.value })}
+                options={AVAILABILITY}
               />
-            </FormGrid>
-          </FormSection>
+              <Textarea
+                label="Internal notes"
+                value={form.notes}
+                onChange={(e) => setForm({ ...form, notes: e.target.value })}
+              />
+            </FormSection>
+          ) : (
+            <FormSection title="Skills" description="Select at least one skill this freelancer offers.">
+              <SkillsMultiSelect
+                value={form.skills}
+                onChange={(skills) => setForm({ ...form, skills })}
+                required
+              />
+            </FormSection>
+          )}
 
-          <FormSection title="Notes">
-            <Textarea
-              label="Internal notes"
-              value={form.notes}
-              onChange={(e) => setForm({ ...form, notes: e.target.value })}
-            />
-          </FormSection>
-
-          <FormFooter
-            onCancel={() => {
-              setModalOpen(false);
-              setEditing(null);
-            }}
-            submitLabel={editing ? "Save changes" : "Add freelancer"}
-            loading={submitting}
-          />
+          <FormFooter>
+            {freelancerStep === 1 ? (
+              <>
+                <Button type="button" variant="ghost" onClick={closeFreelancerModal}>
+                  Cancel
+                </Button>
+                <Button type="submit">Continue</Button>
+              </>
+            ) : (
+              <>
+                <Button type="button" variant="secondary" onClick={() => setFreelancerStep(1)}>
+                  Back
+                </Button>
+                <Button type="submit" loading={submitting}>
+                  {editing ? "Save changes" : "Add freelancer"}
+                </Button>
+              </>
+            )}
+          </FormFooter>
         </Form>
       </Modal>
 
@@ -448,10 +512,10 @@ export default function Freelancers() {
                     return (
                       <label
                         key={id}
-                        className={`flex cursor-pointer flex-col gap-1 rounded-lg border px-4 py-3 transition-colors sm:flex-row sm:items-center sm:justify-between ${
+                        className={`flex cursor-pointer flex-col gap-1 rounded-card border px-4 py-3 transition-colors sm:flex-row sm:items-center sm:justify-between ${
                           selected
-                            ? "border-admin-primary bg-blue-50"
-                            : "border-admin-border bg-admin-surface hover:border-blue-200"
+                            ? "border-violet-accent bg-violet-glow"
+                            : "border-outline-subtle bg-obsidian-card hover:border-violet-accent/40"
                         }`}
                       >
                         <div className="flex items-start gap-3">
@@ -494,10 +558,10 @@ export default function Freelancers() {
                       <button
                         type="button"
                         onClick={() => setPayMode("full")}
-                        className={`rounded-lg border px-4 py-2 text-sm font-medium transition-colors ${
+                        className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
                           paymentForm.payMode === "full"
-                            ? "border-admin-primary bg-blue-50 text-admin-primary"
-                            : "border-admin-border bg-admin-surface"
+                            ? "border-violet-accent bg-violet-glow text-violet-accent"
+                            : "border-outline-subtle bg-obsidian-card"
                         }`}
                       >
                         Pay full ({formatCurrency(selectedDue)})
@@ -505,10 +569,10 @@ export default function Freelancers() {
                       <button
                         type="button"
                         onClick={() => setPayMode("partial")}
-                        className={`rounded-lg border px-4 py-2 text-sm font-medium transition-colors ${
+                        className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
                           paymentForm.payMode === "partial"
-                            ? "border-admin-primary bg-blue-50 text-admin-primary"
-                            : "border-admin-border bg-admin-surface"
+                            ? "border-violet-accent bg-violet-glow text-violet-accent"
+                            : "border-outline-subtle bg-obsidian-card"
                         }`}
                       >
                         Pay partial amount

@@ -315,13 +315,13 @@ export default function ProjectList() {
               setSelectTypeModalOpen(false);
               openCreate();
             }}
-            className="flex flex-col items-start rounded-xl border border-admin-border/80 p-4 text-left transition-all hover:border-admin-primary hover:bg-admin-primary/5 hover:shadow-sm"
+            className="flex flex-col items-start rounded-card border border-outline-subtle p-4 text-left transition-all hover:border-violet-accent hover:bg-violet-glow/40"
           >
-            <div className="mb-3 rounded-lg bg-blue-50 p-2 text-blue-600 ring-1 ring-blue-100">
+            <div className="mb-3 rounded-full bg-violet-glow p-2 text-violet-accent">
               <FolderKanban size={22} />
             </div>
-            <h3 className="font-semibold text-admin-text">One-Time Service</h3>
-            <p className="mt-1 text-xs text-admin-textMuted">
+            <h3 className="font-semibold text-ink-primary">One-Time Service</h3>
+            <p className="mt-1 text-xs text-ink-muted">
               Fixed price project with deliverables or milestones.
             </p>
           </button>
@@ -332,13 +332,13 @@ export default function ProjectList() {
               setSelectTypeModalOpen(false);
               setRecurringModalOpen(true);
             }}
-            className="flex flex-col items-start rounded-xl border border-admin-border/80 p-4 text-left transition-all hover:border-admin-primary hover:bg-admin-primary/5 hover:shadow-sm"
+            className="flex flex-col items-start rounded-card border border-outline-subtle p-4 text-left transition-all hover:border-violet-accent hover:bg-violet-glow/40"
           >
-            <div className="mb-3 rounded-lg bg-purple-50 p-2 text-purple-600 ring-1 ring-purple-100">
+            <div className="mb-3 rounded-full bg-obsidian-elevated p-2 text-ink-primary">
               <Repeat size={22} />
             </div>
-            <h3 className="font-semibold text-admin-text">Recurring Service</h3>
-            <p className="mt-1 text-xs text-admin-textMuted">
+            <h3 className="font-semibold text-ink-primary">Recurring Service</h3>
+            <p className="mt-1 text-xs text-ink-muted">
               Retainer or subscription model with recurring monthly billing.
             </p>
           </button>

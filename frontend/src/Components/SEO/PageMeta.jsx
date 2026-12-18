@@ -4,6 +4,9 @@ import {
   SITE_NAME,
   DEFAULT_DESCRIPTION,
   DEFAULT_OG_IMAGE,
+  DEFAULT_OG_IMAGE_WIDTH,
+  DEFAULT_OG_IMAGE_HEIGHT,
+  DEFAULT_OG_IMAGE_ALT,
   ORGANIZATION,
 } from "../../config/seo";
 
@@ -14,7 +17,7 @@ function buildTitle(title, noSuffix) {
   return `${title} | ${SITE_NAME}`;
 }
 
-function buildSchemas({ title, desc, url, ogImage, article, breadcrumbs, type }) {
+function buildSchemas({ title, desc, url, ogImage, article, breadcrumbs, type, extraSchemas }) {
   const schemas = [];
 
   if (breadcrumbs?.length) {
@@ -75,6 +78,10 @@ function buildSchemas({ title, desc, url, ogImage, article, breadcrumbs, type })
     });
   }
 
+  if (extraSchemas?.length) {
+    schemas.push(...extraSchemas);
+  }
+
   return schemas;
 }
 
@@ -83,18 +90,26 @@ export default function PageMeta({
   description,
   path = "",
   image,
+  imageWidth,
+  imageHeight,
+  imageAlt,
   type = "website",
   article,
   keywords,
   breadcrumbs,
+  extraSchemas,
   noindex = false,
   noSuffix = false,
 }) {
   const fullTitle = buildTitle(title, noSuffix);
   const desc = description || DEFAULT_DESCRIPTION;
-  const url = `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  const url = `${SITE_URL}${normalizedPath === "/" ? "/" : normalizedPath}`;
   const ogImage = image || DEFAULT_OG_IMAGE;
-  const robots = noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large";
+  const ogWidth = imageWidth || DEFAULT_OG_IMAGE_WIDTH;
+  const ogHeight = imageHeight || DEFAULT_OG_IMAGE_HEIGHT;
+  const ogAlt = imageAlt || DEFAULT_OG_IMAGE_ALT;
+  const robots = noindex ? "noindex, follow" : "index, follow, max-image-preview:large";
 
   const schemas = buildSchemas({
     title: title || SITE_NAME,
@@ -104,6 +119,7 @@ export default function PageMeta({
     article,
     breadcrumbs,
     type,
+    extraSchemas,
   });
 
   return (
@@ -113,6 +129,7 @@ export default function PageMeta({
       <meta name="description" content={desc} />
       {keywords && <meta name="keywords" content={keywords} />}
       <meta name="robots" content={robots} />
+      <meta name="googlebot" content={robots} />
       <link rel="canonical" href={url} />
 
       <meta property="og:locale" content="en_IN" />
@@ -121,12 +138,17 @@ export default function PageMeta({
       <meta property="og:url" content={url} />
       <meta property="og:type" content={type} />
       <meta property="og:image" content={ogImage} />
+      <meta property="og:image:secure_url" content={ogImage} />
+      <meta property="og:image:width" content={String(ogWidth)} />
+      <meta property="og:image:height" content={String(ogHeight)} />
+      <meta property="og:image:alt" content={ogAlt} />
       <meta property="og:site_name" content={SITE_NAME} />
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={desc} />
       <meta name="twitter:image" content={ogImage} />
+      <meta name="twitter:image:alt" content={ogAlt} />
 
       {article?.publishedAt && (
         <meta property="article:published_time" content={article.publishedAt} />

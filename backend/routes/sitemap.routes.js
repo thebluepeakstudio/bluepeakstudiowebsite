@@ -1,6 +1,5 @@
 const express = require("express");
 const Blog = require("../models/Blog");
-const BlogCategory = require("../models/BlogCategory");
 const { publishedBlogFilter } = require("../utils/publishedBlogFilter");
 
 /** Case study slugs from frontend/src/data/projects.js (static marketing content). */
@@ -8,6 +7,9 @@ const CASE_STUDY_SLUGS = [
   "client-management-system",
   "inventory-management-system",
   "foxnut-manufacturing-erp",
+  "chikoo-constructions",
+  "mr-corrugators",
+  "boho-batua",
 ];
 
 const router = express.Router();
@@ -32,6 +34,7 @@ router.get("/robots.txt", (req, res) => {
 Allow: /
 
 Disallow: /admin-panel/
+Disallow: /testimonial
 
 Sitemap: ${base}/sitemap.xml
 `);
@@ -50,20 +53,13 @@ router.get("/sitemap.xml", async (req, res) => {
       { path: "/privacy-policy", priority: "0.3", changefreq: "yearly" },
     ];
 
-    const [blogs, categories, blogCount] = await Promise.all([
-      Blog.find(publishedFilter).select("slug updatedAt publishedAt").sort({ publishedAt: -1 }).lean(),
-      BlogCategory.find({}).select("slug updatedAt").lean(),
-      Blog.countDocuments(publishedFilter),
-    ]);
+    // Only index clean URLs — skip ?page= / ?category= / ?search= to avoid thin duplicates.
+    const blogs = await Blog.find(publishedFilter)
+      .select("slug updatedAt publishedAt")
+      .sort({ publishedAt: -1 })
+      .lean();
 
-    const blogPages = Math.ceil(blogCount / 9);
     const today = new Date().toISOString().split("T")[0];
-    const paginationUrls = Array.from({ length: Math.max(0, blogPages - 1) }, (_, i) => ({
-      loc: `${base}/blogs?page=${i + 2}`,
-      lastmod: today,
-      changefreq: "weekly",
-      priority: "0.5",
-    }));
 
     const caseStudyPages = CASE_STUDY_SLUGS.map((slug) => ({
       loc: `${base}/projects/case-study/${slug}`,
@@ -75,18 +71,11 @@ router.get("/sitemap.xml", async (req, res) => {
     const urls = [
       ...staticPages.map(({ path, priority, changefreq }) => ({
         loc: `${base}${path}`,
-        lastmod: new Date().toISOString().split("T")[0],
+        lastmod: today,
         changefreq,
         priority,
       })),
       ...caseStudyPages,
-      ...categories.map((cat) => ({
-        loc: `${base}/blogs?category=${cat.slug}`,
-        lastmod: (cat.updatedAt || new Date()).toISOString().split("T")[0],
-        changefreq: "weekly",
-        priority: "0.6",
-      })),
-      ...paginationUrls,
       ...blogs.map((b) => ({
         loc: `${base}/blogs/${b.slug}`,
         lastmod: (b.updatedAt || b.publishedAt || new Date()).toISOString().split("T")[0],

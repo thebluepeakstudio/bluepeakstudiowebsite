@@ -7,19 +7,21 @@ export default function Button({
   ...props
 }) {
   const variants = {
-    primary: "bg-admin-primary text-white shadow-sm shadow-blue-500/20 hover:bg-admin-primaryDark hover:shadow-md hover:shadow-blue-500/25",
-    secondary: "bg-admin-muted text-admin-text hover:bg-admin-border",
+    primary:
+      "bg-pill-surface text-pill-ink hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-accent",
+    secondary:
+      "border border-outline-subtle bg-obsidian-card text-ink-primary hover:border-violet-accent",
     danger: "bg-red-600 text-white hover:bg-red-700",
-    ghost: "text-admin-textMuted hover:bg-admin-muted hover:text-admin-text",
+    ghost: "text-ink-muted hover:bg-obsidian-elevated hover:text-ink-primary",
   };
   const sizes = {
-    sm: "px-3 py-1.5 text-sm",
-    md: "px-4 py-2 text-sm",
-    lg: "px-6 py-3",
+    sm: "px-gutter-md py-1.5 text-body-sm",
+    md: "px-gutter-lg py-2.5 text-body-sm",
+    lg: "px-gutter-xl py-3 text-body-md",
   };
   return (
     <button
-      className={`inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-200 disabled:opacity-50 ${variants[variant]} ${sizes[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-gutter-xs rounded-full font-body font-semibold transition-transform duration-state-change disabled:opacity-50 ${variants[variant]} ${sizes[size]} ${className}`}
       disabled={loading || props.disabled}
       {...props}
     >

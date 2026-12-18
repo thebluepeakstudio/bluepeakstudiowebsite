@@ -2,5 +2,6 @@
 https://crm.bluepeakstudio.in/*  /crm.html  200
 http://crm.bluepeakstudio.in/*   /crm.html  200
 
-# Main website — marketing SPA
+# Prefer pre-rendered route HTML (inject-route-meta) when present; fallback to SPA shell.
+# Netlify serves existing static files before these rewrites.
 /*    /index.html   200

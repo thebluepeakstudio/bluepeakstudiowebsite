@@ -7,8 +7,8 @@ export default function ProtectedRoute() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-admin-muted">
-        <div className="h-10 w-10 animate-spin rounded-full border-2 border-blue-200 border-t-admin-primary" />
+      <div className="flex min-h-screen items-center justify-center bg-obsidian">
+        <div className="h-10 w-10 animate-spin rounded-full border-2 border-outline-subtle border-t-violet-accent" />
       </div>
     );
   }

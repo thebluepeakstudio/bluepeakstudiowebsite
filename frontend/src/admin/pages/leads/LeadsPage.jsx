@@ -22,6 +22,7 @@ import LeadTableView from "./LeadTableView";
 import LeadKanbanView from "./LeadKanbanView";
 import LeadFormModal, { emptyLead } from "./LeadFormModal";
 import ConfirmDialog from "../../components/ui/ConfirmDialog";
+import { PageToolbar } from "../../components/layout/PageHeader";
 import toast from "react-hot-toast";
 
 export default function LeadsPage() {
@@ -148,7 +149,7 @@ export default function LeadsPage() {
     <div className="space-y-6">
       <LeadMetricsCards metrics={metrics} />
 
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+      <PageToolbar className="flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="flex min-w-0 flex-1 flex-wrap items-end gap-2">
           <div className="w-full min-w-[12rem] sm:max-w-xs">
             <SearchInput value={search} onChange={setSearch} placeholder="Search leads..." />
@@ -166,11 +167,11 @@ export default function LeadsPage() {
           />
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2">
-          <div className="flex rounded-lg border border-admin-border p-1">
+          <div className="flex rounded-full border border-outline-subtle bg-obsidian-elevated/50 p-1">
             <button
               type="button"
               onClick={() => setView("table")}
-              className={`rounded px-2 py-1.5 ${view === "table" ? "bg-admin-primary text-white" : "text-admin-textMuted"}`}
+              className={`rounded-full px-2.5 py-1.5 ${view === "table" ? "bg-pill-surface text-pill-ink" : "text-ink-muted"}`}
               aria-label="Table view"
             >
               <List size={16} />
@@ -178,7 +179,7 @@ export default function LeadsPage() {
             <button
               type="button"
               onClick={() => setView("kanban")}
-              className={`rounded px-2 py-1.5 ${view === "kanban" ? "bg-admin-primary text-white" : "text-admin-textMuted"}`}
+              className={`rounded-full px-2.5 py-1.5 ${view === "kanban" ? "bg-pill-surface text-pill-ink" : "text-ink-muted"}`}
               aria-label="Kanban view"
             >
               <LayoutGrid size={16} />
@@ -195,7 +196,7 @@ export default function LeadsPage() {
             <Plus size={18} /> Add Lead
           </Button>
         </div>
-      </div>
+      </PageToolbar>
 
       <LeadBulkActionsBar
         selectedCount={selected.size}

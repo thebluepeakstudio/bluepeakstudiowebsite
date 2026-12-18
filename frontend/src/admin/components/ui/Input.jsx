@@ -1,5 +1,8 @@
-const fieldClass =
-  "w-full rounded-xl border border-admin-border/80 bg-white px-3 py-2.5 text-sm shadow-sm shadow-slate-200/20 transition-all focus:border-admin-primary focus:outline-none focus:ring-2 focus:ring-blue-100/80 disabled:cursor-not-allowed disabled:bg-admin-muted disabled:text-admin-textMuted";
+const controlClass =
+  "w-full border border-outline-subtle bg-obsidian-card px-4 py-2.5 font-body text-body-sm text-ink-primary transition-colors duration-state-change focus:border-violet-accent focus:outline-none focus:ring-2 focus:ring-violet-glow disabled:cursor-not-allowed disabled:bg-obsidian-elevated disabled:text-ink-muted";
+
+const inputClass = `${controlClass} rounded-full`;
+const boxClass = `${controlClass} rounded-card`;
 
 export function RequiredMark() {
   return (
@@ -19,14 +22,14 @@ function FieldWrapper({ label, hint, error, required, className = "", children }
   return (
     <div className={`flex min-w-0 flex-col ${className}`}>
       {label && (
-        <label className="mb-1.5 block min-h-[1.25rem] text-sm font-medium leading-5 text-admin-text">
+        <label className="mb-1.5 block min-h-[1.25rem] font-body text-body-sm font-medium leading-5 text-ink-primary">
           {stripRequiredFromLabel(label)}
           {required && <RequiredMark />}
         </label>
       )}
       {children}
-      {hint && !error && <p className="mt-1.5 text-xs leading-4 text-admin-textMuted">{hint}</p>}
-      {error && <p className="mt-1.5 text-xs text-red-600">{error}</p>}
+      {hint && !error && <p className="mt-1.5 font-body text-xs leading-4 text-ink-muted">{hint}</p>}
+      {error && <p className="mt-1.5 font-body text-xs text-red-600">{error}</p>}
     </div>
   );
 }
@@ -36,7 +39,7 @@ export function Input({ label, hint, error, required, className = "", type, step
   const resolvedStep = type === "number" ? (step ?? "any") : step;
   return (
     <FieldWrapper label={label} hint={hint} error={error} required={required} className={className}>
-      <input className={fieldClass} required={required} type={type} step={resolvedStep} {...props} />
+      <input className={inputClass} required={required} type={type} step={resolvedStep} {...props} />
     </FieldWrapper>
   );
 }
@@ -44,7 +47,7 @@ export function Input({ label, hint, error, required, className = "", type, step
 export function Textarea({ label, hint, error, required, className = "", rows = 3, ...props }) {
   return (
     <FieldWrapper label={label} hint={hint} error={error} required={required} className={className}>
-      <textarea className={`${fieldClass} min-h-[5rem] resize-y`} rows={rows} required={required} {...props} />
+      <textarea className={`${boxClass} min-h-[5rem] resize-y`} rows={rows} required={required} {...props} />
     </FieldWrapper>
   );
 }
@@ -52,7 +55,7 @@ export function Textarea({ label, hint, error, required, className = "", rows = 
 export function Select({ label, hint, options = [], error, required, className = "", ...props }) {
   return (
     <FieldWrapper label={label} hint={hint} error={error} required={required} className={className}>
-      <select className={fieldClass} required={required} {...props}>
+      <select className={inputClass} required={required} {...props}>
         {(options || []).map((opt) => (
           <option key={opt.value ?? opt} value={opt.value ?? opt}>
             {opt.label ?? opt}

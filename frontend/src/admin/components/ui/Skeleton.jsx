@@ -1,5 +1,5 @@
 export function Skeleton({ className = "" }) {
-  return <div className={`animate-pulse rounded-lg bg-admin-muted ${className}`} />;
+  return <div className={`animate-pulse rounded-lg bg-obsidian-elevated ${className}`} />;
 }
 
 export function TableSkeleton({ rows = 5, cols = 5 }) {
@@ -18,7 +18,7 @@ export function TableSkeleton({ rows = 5, cols = 5 }) {
 
 export function CardSkeleton() {
   return (
-    <div className="rounded-2xl border border-admin-border/80 bg-white p-5 shadow-sm">
+    <div className="rounded-card border border-outline-subtle bg-obsidian-card p-gutter-lg">
       <Skeleton className="h-4 w-24" />
       <Skeleton className="mt-3 h-8 w-32" />
     </div>

@@ -115,6 +115,7 @@ export default function BlogPost() {
         description={metaDesc}
         path={`/blogs/${blog.slug}`}
         image={blog.featuredImage?.url}
+        imageAlt={blog.featuredImage?.alt || metaTitle}
         type="article"
         keywords={metaKeywords}
         breadcrumbs={breadcrumbs}
