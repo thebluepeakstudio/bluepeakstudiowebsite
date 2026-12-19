@@ -29,6 +29,11 @@ export default function Footer() {
             <p className="font-mono text-mono-xs uppercase text-ink-muted">Explore</p>
             <ul className="mt-gutter-sm space-y-2 font-body text-body-sm">
               <li>
+                <Link to="/about-us" className="text-ink-secondary hover:text-violet-accent">
+                  About Us
+                </Link>
+              </li>
+              <li>
                 <Link to="/services" className="text-ink-secondary hover:text-violet-accent">
                   Services
                 </Link>

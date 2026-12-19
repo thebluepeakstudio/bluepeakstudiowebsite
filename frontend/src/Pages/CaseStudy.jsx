@@ -3,7 +3,7 @@ import { ArrowLeft, ExternalLink, Play } from "lucide-react";
 import PageMeta from "../Components/SEO/PageMeta";
 import PageContent from "../Components/Layout/PageContent";
 import { buildBreadcrumbs, SITE_NAME, ORGANIZATION } from "../config/seo";
-import { getCaseStudyBySlug, getEmbedUrl } from "../data/projects";
+import { getCaseStudyBySlug, getEmbedUrl, hasLiveSite } from "../data/projects";
 import "../Components/CaseStudy/case-study.css";
 
 export default function CaseStudy() {
@@ -16,7 +16,7 @@ export default function CaseStudy() {
 
   const { caseStudy } = project;
   const embedUrl = getEmbedUrl(project.link);
-  const hasDemo = project.link && project.link !== "#";
+  const hasDemo = hasLiveSite(project);
   const tags = project.tags || [];
   const breadcrumbs = buildBreadcrumbs([
     { name: "Home", path: "/" },

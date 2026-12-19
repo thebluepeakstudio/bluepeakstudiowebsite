@@ -14,6 +14,7 @@ export default function Table({
   mobileTitleKey,
   hideMobileActions = false,
   actionsAlign = "start",
+  compact = false,
 }) {
   if (!data?.length) {
     return (
@@ -95,9 +96,9 @@ export default function Table({
               {columns.map((col) => (
                 <th
                   key={col.key}
-                  className={`whitespace-nowrap px-gutter-lg py-3.5 text-xs font-semibold uppercase tracking-wide text-ink-muted ${
-                    isActionColumn(col) && actionsAlign === "end" ? "text-right" : ""
-                  } ${col.className || ""}`}
+                  className={`whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-ink-muted ${
+                    compact ? "px-3 py-2.5" : "px-gutter-lg py-3.5"
+                  } ${isActionColumn(col) && actionsAlign === "end" ? "text-right" : ""} ${col.className || ""}`}
                   style={col.width || col.minWidth ? { width: col.width, minWidth: col.minWidth } : undefined}
                 >
                   {col.label}
@@ -117,9 +118,9 @@ export default function Table({
                 {columns.map((col) => (
                   <td
                     key={col.key}
-                    className={`px-gutter-lg py-gutter-md text-ink-primary ${
-                      isActionColumn(col) && actionsAlign === "end" ? "text-right" : ""
-                    } ${col.className || ""}`}
+                    className={`text-ink-primary ${
+                      compact ? "px-3 py-2.5" : "px-gutter-lg py-gutter-md"
+                    } ${isActionColumn(col) && actionsAlign === "end" ? "text-right" : ""} ${col.className || ""}`}
                     style={col.width || col.minWidth ? { width: col.width, minWidth: col.minWidth } : undefined}
                   >
                     {cellContent(col, row)}

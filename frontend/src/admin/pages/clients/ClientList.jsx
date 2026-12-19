@@ -146,7 +146,13 @@ export default function ClientList() {
             emptyIcon={Building2}
             emptyMessage="No clients yet"
           />
-          <Pagination page={page} pages={pagination.pages} onPageChange={setPage} />
+          <Pagination
+            page={page}
+            pages={pagination.pages}
+            total={pagination.total}
+            itemLabel="client"
+            onPageChange={setPage}
+          />
         </>
       )}
 

@@ -200,6 +200,7 @@ export default function Expenses() {
             page={page}
             pages={pagination.pages}
             total={pagination.total}
+            itemLabel="expense"
             onPageChange={setPage}
           />
         </>

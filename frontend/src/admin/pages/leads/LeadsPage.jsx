@@ -10,7 +10,6 @@ import {
   bulkLeads,
   updateLeadStatus,
 } from "../../api/leads.api";
-import { getAdmins } from "../../api/auth.api";
 import { useDebounce } from "../../hooks/useDebounce";
 import Button from "../../components/ui/Button";
 import SearchInput from "../../components/ui/SearchInput";
@@ -36,8 +35,6 @@ export default function LeadsPage() {
   const [statusFilter, setStatusFilter] = useState("");
   const [sourceFilter, setSourceFilter] = useState("");
   const [priorityFilter, setPriorityFilter] = useState("");
-  const [assignedFilter, setAssignedFilter] = useState("");
-  const [admins, setAdmins] = useState([]);
   const [selected, setSelected] = useState(new Set());
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState(null);
@@ -51,7 +48,6 @@ export default function LeadsPage() {
     status: statusFilter || undefined,
     leadSource: sourceFilter || undefined,
     priority: priorityFilter || undefined,
-    assignedTo: assignedFilter || undefined,
   };
 
   const fetchTable = (page = 1) => {
@@ -78,7 +74,6 @@ export default function LeadsPage() {
   };
 
   useEffect(() => {
-    getAdmins().then(({ data }) => setAdmins(data.data)).catch(() => {});
     getLeadMetrics().then(({ data }) => setMetrics(data.data));
   }, []);
 
@@ -86,7 +81,7 @@ export default function LeadsPage() {
     if (view === "table") fetchTable(1);
     else fetchKanban();
     setSelected(new Set());
-  }, [view, debouncedSearch, statusFilter, sourceFilter, priorityFilter, assignedFilter]);
+  }, [view, debouncedSearch, statusFilter, sourceFilter, priorityFilter]);
 
   const handleSubmit = async (payload) => {
     setSubmitting(true);
@@ -161,9 +156,6 @@ export default function LeadsPage() {
             onSourceChange={setSourceFilter}
             priority={priorityFilter}
             onPriorityChange={setPriorityFilter}
-            assignedTo={assignedFilter}
-            onAssignedChange={setAssignedFilter}
-            admins={admins}
           />
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2">
@@ -200,11 +192,9 @@ export default function LeadsPage() {
 
       <LeadBulkActionsBar
         selectedCount={selected.size}
-        admins={admins}
         loading={submitting}
         onDelete={() => setBulkDeleteOpen(true)}
         onStatus={(status) => runBulk("updateStatus", { status })}
-        onAssign={(assignedTo) => runBulk("assign", { assignedTo })}
         onPriority={(priority) => runBulk("setPriority", { priority })}
       />
 

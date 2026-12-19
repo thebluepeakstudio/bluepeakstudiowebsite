@@ -59,11 +59,6 @@ export default function LeadTableView({
             render: (r) => formatCurrency(r.estimatedProjectValue),
           },
           {
-            key: "assignedTo",
-            label: "Assigned",
-            render: (r) => r.assignedTo?.name || "—",
-          },
-          {
             key: "nextFollowUpDate",
             label: "Follow-up",
             render: (r) => formatDate(r.nextFollowUpDate),
@@ -72,7 +67,13 @@ export default function LeadTableView({
         data={list}
         emptyMessage={loading ? "Loading..." : "No leads found"}
       />
-      <Pagination page={pagination.page} pages={pagination.pages} onPageChange={onPageChange} />
+      <Pagination
+        page={pagination.page}
+        pages={pagination.pages}
+        total={pagination.total}
+        itemLabel="lead"
+        onPageChange={onPageChange}
+      />
     </>
   );
 }

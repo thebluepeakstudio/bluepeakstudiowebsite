@@ -4,12 +4,12 @@ import { Link } from "react-router-dom";
 import SectionHeader from "../../UI/SectionHeader";
 import { imageKitUrl } from "../../../utils/imageKit";
 import { usePrefersReducedMotion } from "../../../hooks/usePrefersReducedMotion";
-import { projects } from "../../../data/projects";
+import { projects, hasLiveSite } from "../../../data/projects";
 import { hasCaseStudyContent } from "../../../types/website";
 import "./Projects.css";
 
 function projectHref(project) {
-  if (project.link && project.link !== "#") return project.link;
+  if (hasLiveSite(project)) return project.link;
   if (hasCaseStudyContent(project.caseStudy) && project.slug) {
     return `/projects/case-study/${project.slug}`;
   }

@@ -6,9 +6,7 @@ export default function LeadBulkActionsBar({
   selectedCount,
   onDelete,
   onStatus,
-  onAssign,
   onPriority,
-  admins = [],
   loading,
 }) {
   if (!selectedCount) return null;
@@ -27,15 +25,6 @@ export default function LeadBulkActionsBar({
         value=""
         onChange={(v) => v && onPriority(v)}
         options={[{ value: "", label: "Set priority..." }, ...LEAD_PRIORITIES.map((p) => ({ value: p, label: p }))]}
-      />
-      <FilterSelect
-        showAll={false}
-        value=""
-        onChange={(v) => onAssign(v || null)}
-        options={[
-          { value: "", label: "Assign to..." },
-          ...admins.map((a) => ({ value: a.id, label: a.name })),
-        ]}
       />
       <Button variant="danger" size="sm" onClick={onDelete} loading={loading}>
         Delete

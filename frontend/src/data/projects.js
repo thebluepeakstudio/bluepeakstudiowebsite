@@ -83,6 +83,7 @@
     color: "#378ADD",
     img: "https://ik.imagekit.io/bluepeakstudio/BluePeak%20Studio/Screenshot%202026-04-24%20223201.png",
     link: "https://www.chikooconstructions.com/",
+    hideLiveSite: true,
     size: "large",
     caseStudy: {
       overview:
@@ -115,7 +116,7 @@
     tags: ["Wix"],
     color: "#5DCAA5",
     img: "https://ik.imagekit.io/bluepeakstudio/BluePeak%20Studio/Screenshot%202026-03-11%20221051.png?updatedAt=1774033525219",
-    link: "#",
+    link: "https://agarwalyash2703.wixsite.com/tvastih",
     size: "small",
   },
   {
@@ -127,6 +128,7 @@
     color: "#EF9F27",
     img: "https://ik.imagekit.io/bluepeakstudio/BluePeak%20Studio/Screenshot%202026-04-24%20222727.png",
     link: "https://mr-corrugators.vercel.app/",
+    hideLiveSite: true,
     size: "small",
     caseStudy: {
       overview:
@@ -150,7 +152,8 @@
     tags: ["Shopify", "E-Commerce", "Liquid"],
     color: "#B8860B",
     img: "/images/projects/boho-batua.webp",
-    link: "",
+    link: "https://bohobatua.in/",
+    hideLiveSite: true,
     size: "large",
     caseStudy: {
       overview:
@@ -177,6 +180,10 @@ export const filters = [
   "Landing Page",
   "Manufacturing",
 ];
+
+export function hasLiveSite(project) {
+  return Boolean(project?.link && project.link !== "#" && !project.hideLiveSite);
+}
 
 export function getCaseStudyBySlug(slug) {
   return projects.find((p) => p.slug === slug && p.caseStudy) ?? null;

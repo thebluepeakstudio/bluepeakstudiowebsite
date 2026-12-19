@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { projects } from "../../../data/projects";
+import { projects, hasLiveSite } from "../../../data/projects";
 import { hasCaseStudyContent } from "../../../types/website";
 import { MaterialIcon, PillButton, SectionMeta, SiteContainer } from "../../public/SiteShell";
 
-const FEATURED_SLUGS = ["foxnut-manufacturing-erp", "chikoo-constructions", "mr-corrugators", "boho-batua"];
+const FEATURED_SLUGS = ["foxnut-manufacturing-erp", "chikoo-constructions"];
 
 export default function SelectedWork() {
   const tabs = useMemo(() => {
@@ -35,7 +35,7 @@ export default function SelectedWork() {
         </div>
 
         <div
-          className="grid grid-cols-2 gap-1.5 rounded-card border border-outline-subtle bg-obsidian-elevated p-1.5 md:grid-cols-4"
+          className="grid grid-cols-2 gap-1.5 rounded-card border border-outline-subtle bg-obsidian-elevated p-1.5"
           role="tablist"
           aria-label="Featured projects"
         >
@@ -88,7 +88,7 @@ export default function SelectedWork() {
                   <PillButton className="w-full">View case study</PillButton>
                 </Link>
               )}
-              {active.link && active.link !== "#" && (
+              {hasLiveSite(active) && (
                 <a
                   href={active.link}
                   target="_blank"

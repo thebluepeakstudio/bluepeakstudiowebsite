@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import { Plus, FolderKanban, Repeat } from "lucide-react";
+import { Plus, FolderKanban, Repeat, Pencil, Trash2 } from "lucide-react";
 import { getProjects, createProjectWithDeliverables, createService, updateProject, deleteProject } from "../../api/services.api";
 import { useDebounce } from "../../hooks/useDebounce";
 import { usePaginatedQuery } from "../../hooks/usePaginatedQuery";
@@ -174,6 +174,7 @@ export default function ProjectList() {
       ) : (
         <div className="space-y-4">
           <Table
+            compact
             columns={[
               { key: "client", label: "Client", render: (r) => r.clientName || "—" },
               { key: "project", label: "Project", render: (r) => getProjectLabel(r) },
@@ -214,7 +215,7 @@ export default function ProjectList() {
                 key: "actions",
                 label: "",
                 render: (r) => (
-                  <div className="flex gap-2">
+                  <div className="flex items-center justify-end gap-1">
                     <button
                       type="button"
                       onClick={(e) => {
@@ -222,9 +223,11 @@ export default function ProjectList() {
                         setEditing(r);
                         setModalOpen(true);
                       }}
-                      className="text-xs font-medium text-admin-primary hover:underline"
+                      className="rounded-full p-1.5 text-violet-accent transition-colors hover:bg-violet-glow"
+                      aria-label="Edit project"
+                      title="Edit"
                     >
-                      Edit
+                      <Pencil size={16} />
                     </button>
                     <button
                       type="button"
@@ -232,15 +235,18 @@ export default function ProjectList() {
                         e.stopPropagation();
                         setDeleteId(r._id);
                       }}
-                      className="text-xs text-red-600 hover:underline"
+                      className="rounded-full p-1.5 text-red-600 transition-colors hover:bg-red-50"
+                      aria-label="Delete project"
+                      title="Delete"
                     >
-                      Delete
+                      <Trash2 size={16} />
                     </button>
                   </div>
                 ),
               },
             ]}
             data={projects}
+            actionsAlign="end"
             onRowClick={(r) => navigate(adminPath("projects", r._id))}
           />
           <Pagination page={page} pages={pagination.pages} onPageChange={setPage} />

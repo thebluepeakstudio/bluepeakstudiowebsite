@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { projects } from "../../../data/projects";
+import { projects, hasLiveSite } from "../../../data/projects";
 import { hasCaseStudyContent } from "../../../types/website";
 import { MaterialIcon, SiteContainer } from "../../public/SiteShell";
 
@@ -12,7 +12,7 @@ export default function WebProjectSection({ active = "All" }) {
         <div className="grid grid-cols-1 gap-gutter-lg md:grid-cols-2">
           {visible.map((p) => {
             const showCaseStudy = hasCaseStudyContent(p.caseStudy) && p.slug;
-            const hasDemo = p.link && p.link !== "#";
+            const hasDemo = hasLiveSite(p);
             return (
               <article
                 key={p.slug || p.title}

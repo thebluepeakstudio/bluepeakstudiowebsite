@@ -12,7 +12,6 @@ import {
   updateLeadFollowUp,
   deleteLead,
 } from "../../api/leads.api";
-import { getAdmins } from "../../api/auth.api";
 import Button from "../../components/ui/Button";
 import Card from "../../components/ui/Card";
 import Badge from "../../components/ui/Badge";
@@ -42,7 +41,6 @@ export default function LeadDetail() {
   const [activityModal, setActivityModal] = useState(false);
   const [editModal, setEditModal] = useState(false);
   const [form, setForm] = useState(emptyLead);
-  const [admins, setAdmins] = useState([]);
   const [activityForm, setActivityForm] = useState({ type: "note", title: "", body: "" });
   const [followUp, setFollowUp] = useState({
     nextFollowUpDate: "",
@@ -83,7 +81,6 @@ export default function LeadDetail() {
   };
 
   useEffect(() => {
-    getAdmins().then(({ data }) => setAdmins(data.data)).catch(() => {});
     load();
   }, [id]);
 
