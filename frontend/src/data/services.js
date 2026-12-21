@@ -86,6 +86,9 @@ export const homeServiceShowcase = studioServices.map((service) => ({
   }.webp`,
   icon: service.icon,
   iconBg: service.iconBg,
+  tagline: service.tagline,
+  features: service.features,
+  stack: service.stack,
 }));
 
 export const capabilityPillars = [

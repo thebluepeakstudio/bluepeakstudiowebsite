@@ -15,15 +15,15 @@ export function SectionMeta({ index, label, onDark = false }) {
   );
 }
 
-export function PillButton({ children, className = "", type = "button", ...props }) {
+export function PillButton({ as: Component = "button", children, className = "", type = "button", ...props }) {
   return (
-    <button
-      type={type}
-      className={`inline-flex items-center justify-center rounded-full bg-pill-surface text-pill-ink px-gutter-xl py-3.5 font-body text-label-pill uppercase transition-transform duration-state-change ease-state-change hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-accent ${className}`}
+    <Component
+      {...(Component === "button" ? { type } : {})}
+      className={`inline-flex items-center justify-center rounded-full bg-pill-surface text-pill-ink px-gutter-xl py-3.5 font-body text-label-pill uppercase transition-transform duration-state-change ease-state-change hover:scale-[1.02] active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-accent ${className}`}
       {...props}
     >
       {children}
-    </button>
+    </Component>
   );
 }
 

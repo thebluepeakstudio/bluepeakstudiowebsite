@@ -8,6 +8,9 @@ import { wakeBackend } from "./utils/apiBase";
 
 wakeBackend();
 
+// Static crawler-facing head tags (index.html / inject-route-meta) — Helmet renders the live ones.
+document.head.querySelectorAll("[data-rh]").forEach((el) => el.remove());
+
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <HelmetProvider>

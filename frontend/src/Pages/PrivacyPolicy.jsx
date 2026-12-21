@@ -3,20 +3,20 @@ import { motion } from "framer-motion";
 
 const PrivacyPolicy = () => {
   return (
-    <section className="text-white dm-sans min-h-screen">
+    <section className="text-black dm-sans min-h-screen">
 
-      <div className="w-[75%]  mx-auto px-6 pt-32 pb-20 border-b border-white/5">
+      <div className="w-[75%]  mx-auto px-6 pt-32 pb-20 border-b border-black/10">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
         
           <h1 className="mt-6 text-5xl md:text-7xl font-[azonix] leading-[1.05] text-center">
             Privacy Policy
           </h1>
 
-          <p className="mt-6 text-white/30 text-xs tracking-widest uppercase">
+          <p className="mt-6 text-black/60 text-xs tracking-widest uppercase">
             Last Updated: April 21, 2026
           </p>
 
-          <p className="mt-10 text-gray-400 text-lg dm-sans text-justify">
+          <p className="mt-10 text-black text-lg dm-sans text-justify">
             BluePeak Studio (“we”, “us”) is committed to protecting your privacy.
             This policy explains how we collect, use, and safeguard your information.
           </p>
@@ -65,9 +65,9 @@ const PrivacyPolicy = () => {
 
         <PolicySection title="Contact">
           For any privacy-related concerns, contact us at{" "}
-          <span className="text-[#FFC107]">
+          <a href="mailto:thebluepeakstudio@gmail.com" className="font-medium text-violet-accent underline-offset-4 hover:underline">
             thebluepeakstudio@gmail.com
-          </span>
+          </a>
         </PolicySection>
 
       </div>
@@ -85,7 +85,7 @@ const PolicySection = ({ title, children }) => {
         {title}
       </h2>
 
-      <p className="text-gray-400 text-lg dm-sans text-justify">
+      <p className="text-black text-lg dm-sans text-justify">
         {children}
       </p>
 

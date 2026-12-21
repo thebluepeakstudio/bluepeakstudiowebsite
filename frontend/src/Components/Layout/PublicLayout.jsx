@@ -28,7 +28,7 @@ export default function PublicLayout() {
   const showCta = pathname !== "/contact";
 
   return (
-    <div className="public-site flex min-h-dvh flex-col bg-obsidian font-body text-ink-primary antialiased">
+    <div className="public-site flex min-h-dvh flex-col overflow-x-clip bg-obsidian font-body text-ink-primary antialiased">
       <GlobalSeo />
       <SeoRouteHandler />
       <Toaster

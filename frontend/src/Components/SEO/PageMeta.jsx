@@ -1,6 +1,5 @@
 import { Helmet } from "react-helmet-async";
 import {
-  SITE_URL,
   SITE_NAME,
   DEFAULT_DESCRIPTION,
   DEFAULT_OG_IMAGE,
@@ -8,29 +7,17 @@ import {
   DEFAULT_OG_IMAGE_HEIGHT,
   DEFAULT_OG_IMAGE_ALT,
   ORGANIZATION,
+  absoluteUrl,
+  buildPageTitle,
+  buildBreadcrumbSchema,
+  buildWebPageSchema,
 } from "../../config/seo";
-
-function buildTitle(title, noSuffix) {
-  const fallback = `${SITE_NAME} — Websites & Custom Software`;
-  if (!title) return fallback;
-  if (noSuffix) return title;
-  return `${title} | ${SITE_NAME}`;
-}
 
 function buildSchemas({ title, desc, url, ogImage, article, breadcrumbs, type, extraSchemas }) {
   const schemas = [];
 
   if (breadcrumbs?.length) {
-    schemas.push({
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: breadcrumbs.map((item) => ({
-        "@type": "ListItem",
-        position: item.position,
-        name: item.name,
-        item: `${SITE_URL}${item.path}`,
-      })),
-    });
+    schemas.push(buildBreadcrumbSchema(breadcrumbs));
   }
 
   if (article) {
@@ -64,18 +51,7 @@ function buildSchemas({ title, desc, url, ogImage, article, breadcrumbs, type, e
   }
 
   if (type === "website" && !article) {
-    schemas.push({
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      name: title,
-      description: desc,
-      url,
-      isPartOf: {
-        "@type": "WebSite",
-        name: SITE_NAME,
-        url: SITE_URL,
-      },
-    });
+    schemas.push(buildWebPageSchema({ title, description: desc, url }));
   }
 
   if (extraSchemas?.length) {
@@ -101,14 +77,14 @@ export default function PageMeta({
   noindex = false,
   noSuffix = false,
 }) {
-  const fullTitle = buildTitle(title, noSuffix);
+  const fullTitle = buildPageTitle(title, noSuffix);
   const desc = description || DEFAULT_DESCRIPTION;
-  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-  const url = `${SITE_URL}${normalizedPath === "/" ? "/" : normalizedPath}`;
+  const url = absoluteUrl(path);
   const ogImage = image || DEFAULT_OG_IMAGE;
-  const ogWidth = imageWidth || DEFAULT_OG_IMAGE_WIDTH;
-  const ogHeight = imageHeight || DEFAULT_OG_IMAGE_HEIGHT;
+  const ogWidth = image ? imageWidth : DEFAULT_OG_IMAGE_WIDTH;
+  const ogHeight = image ? imageHeight : DEFAULT_OG_IMAGE_HEIGHT;
   const ogAlt = imageAlt || DEFAULT_OG_IMAGE_ALT;
+  const twitterCard = image ? "summary_large_image" : "summary";
   const robots = noindex ? "noindex, follow" : "index, follow, max-image-preview:large";
 
   const schemas = buildSchemas({
@@ -130,7 +106,7 @@ export default function PageMeta({
       {keywords && <meta name="keywords" content={keywords} />}
       <meta name="robots" content={robots} />
       <meta name="googlebot" content={robots} />
-      <link rel="canonical" href={url} />
+      {!noindex && <link rel="canonical" href={url} />}
 
       <meta property="og:locale" content="en_IN" />
       <meta property="og:title" content={fullTitle} />
@@ -139,12 +115,12 @@ export default function PageMeta({
       <meta property="og:type" content={type} />
       <meta property="og:image" content={ogImage} />
       <meta property="og:image:secure_url" content={ogImage} />
-      <meta property="og:image:width" content={String(ogWidth)} />
-      <meta property="og:image:height" content={String(ogHeight)} />
+      {ogWidth && <meta property="og:image:width" content={String(ogWidth)} />}
+      {ogHeight && <meta property="og:image:height" content={String(ogHeight)} />}
       <meta property="og:image:alt" content={ogAlt} />
       <meta property="og:site_name" content={SITE_NAME} />
 
-      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:card" content={twitterCard} />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={desc} />
       <meta name="twitter:image" content={ogImage} />

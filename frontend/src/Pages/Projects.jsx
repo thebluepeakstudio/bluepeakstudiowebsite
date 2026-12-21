@@ -1,13 +1,13 @@
 import { useState } from "react";
 import Hero from "../Components/Sections/Projects/Hero";
-import WebProjectSection from "../Components/Sections/Projects/WebProjectSection";
+import ProjectShowcase from "../Components/Sections/Projects/ProjectShowcase";
 
 const Projects = () => {
-  const [filter, setFilter] = useState("All");
+  const [filter, setFilter] = useState("all");
   return (
     <div>
-      <Hero active={filter} onFilter={setFilter} />
-      <WebProjectSection active={filter} />
+      <Hero />
+      <ProjectShowcase active={filter} onFilter={setFilter} />
     </div>
   );
 };

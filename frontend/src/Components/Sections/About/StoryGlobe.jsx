@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
 /** Dotted revolving globe used behind the About story headline (from design). */
-export default function StoryGlobe({ className = "" }) {
+export default function StoryGlobe({ className = "", style }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -93,16 +93,25 @@ export default function StoryGlobe({ className = "" }) {
     };
 
     renderGlobe();
-    if (!reducedMotion) {
-      const tick = () => {
-        angle += 0.002;
-        renderGlobe();
-        raf = requestAnimationFrame(tick);
-      };
+    if (reducedMotion) return undefined;
+
+    const tick = () => {
+      angle += 0.002;
+      renderGlobe();
       raf = requestAnimationFrame(tick);
-    }
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !raf) {
+        raf = requestAnimationFrame(tick);
+      } else if (!entry.isIntersecting && raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    });
+    observer.observe(canvas);
 
     return () => {
+      observer.disconnect();
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);
@@ -114,7 +123,7 @@ export default function StoryGlobe({ className = "" }) {
       height={600}
       aria-hidden="true"
       className={`pointer-events-none absolute z-0 ${className}`}
-      style={{ width: 560, height: 560, left: -120, bottom: -165 }}
+      style={style || { width: 560, height: 560, left: -120, bottom: -165 }}
     />
   );
 }

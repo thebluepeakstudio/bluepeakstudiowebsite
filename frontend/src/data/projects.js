@@ -82,22 +82,13 @@
     tags: ["React", "Node.js", "MongoDB"],
     color: "#378ADD",
     img: "https://ik.imagekit.io/bluepeakstudio/BluePeak%20Studio/Screenshot%202026-04-24%20223201.png",
-    link: "https://www.chikooconstructions.com/",
-    hideLiveSite: true,
+    link: "https://chikooconstructions.com/",
     size: "large",
-    caseStudy: {
-      overview:
-        "A marketing and lead-generation website for a construction firm that needed to showcase live projects and convert site visitors into qualified enquiries.",
-      problem:
-        "The previous site was slow, hard to update, and failed to present project work clearly — costing the firm inbound leads.",
-      solution:
-        "We rebuilt the portal with fast page loads, project galleries, and conversion-focused enquiry flows tied to their sales process.",
-      highlights: [
-        "Interactive project galleries for under-construction and completed sites",
-        "Optimized lead capture for high-intent visitors",
-        "Fast, mobile-first experience for on-site browsing",
-      ],
-    },
+    highlights: [
+      "Interactive project galleries for under-construction and completed sites",
+      "Optimized lead capture for high-intent visitors",
+      "Fast, mobile-first experience for on-site browsing",
+    ],
   },
   {
     title: "WanderLust",
@@ -112,7 +103,7 @@
   {
     title: "Tvastih Studio",
     category: "E-Commerce",
-    desc: "Enterprise-grade project management dashboard featuring high-performance Kanban systems.",
+    desc: "Online store for handcrafted wooden furniture and home décor — root tables, chairs, driftwood mirrors, planters, and custom designs.",
     tags: ["Wix"],
     color: "#5DCAA5",
     img: "https://ik.imagekit.io/bluepeakstudio/BluePeak%20Studio/Screenshot%202026-03-11%20221051.png?updatedAt=1774033525219",
@@ -127,22 +118,13 @@
     tags: ["JavaScript", "React.js", "Express.js", "REST APIs", "Node.js", "MySQL"],
     color: "#EF9F27",
     img: "https://ik.imagekit.io/bluepeakstudio/BluePeak%20Studio/Screenshot%202026-04-24%20222727.png",
-    link: "https://mr-corrugators.vercel.app/",
-    hideLiveSite: true,
+    link: "https://mrcorrugators.com/",
     size: "small",
-    caseStudy: {
-      overview:
-        "A product and company website for a corrugators packaging manufacturer that needed a clear digital presence for B2B buyers.",
-      problem:
-        "Buyers struggled to understand product range and request quotes without calling the sales team.",
-      solution:
-        "We designed a clean React site with product storytelling, capability pages, and enquiry paths built for manufacturing buyers.",
-      highlights: [
-        "Clear packaging capability storytelling for B2B buyers",
-        "Fast React front-end with enquiry-ready CTAs",
-        "Production-ready stack with Node APIs",
-      ],
-    },
+    highlights: [
+      "Clear packaging capability storytelling for B2B buyers",
+      "Fast React front-end with enquiry-ready CTAs",
+      "Production-ready stack with Node APIs",
+    ],
   },
   {
     slug: "boho-batua",
@@ -153,21 +135,12 @@
     color: "#B8860B",
     img: "/images/projects/boho-batua.webp",
     link: "https://bohobatua.in/",
-    hideLiveSite: true,
     size: "large",
-    caseStudy: {
-      overview:
-        "An e-commerce storefront for Boho Batua, a brand selling handcrafted luxury ethnic bags and purses on Shopify.",
-      problem:
-        "The brand needed a storefront that matched its craft aesthetic while staying fast, mobile-friendly, and easy to merchandise.",
-      solution:
-        "We built a Shopify experience centered on product photography, collection storytelling, and a checkout path tuned for gift and fashion buyers.",
-      highlights: [
-        "Shopify storefront for handcrafted bags and purses",
-        "Brand-led product storytelling and collection pages",
-        "Mobile-first checkout experience for fashion shoppers",
-      ],
-    },
+    highlights: [
+      "Shopify storefront for handcrafted bags and purses",
+      "Brand-led product storytelling and collection pages",
+      "Mobile-first checkout experience for fashion shoppers",
+    ],
   },
 ];
 
@@ -182,7 +155,7 @@ export const filters = [
 ];
 
 export function hasLiveSite(project) {
-  return Boolean(project?.link && project.link !== "#" && !project.hideLiveSite);
+  return Boolean(project?.link && project.link !== "#");
 }
 
 export function getCaseStudyBySlug(slug) {

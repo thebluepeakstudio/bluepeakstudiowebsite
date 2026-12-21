@@ -7,9 +7,6 @@ const CASE_STUDY_SLUGS = [
   "client-management-system",
   "inventory-management-system",
   "foxnut-manufacturing-erp",
-  "chikoo-constructions",
-  "mr-corrugators",
-  "boho-batua",
 ];
 
 const router = express.Router();
@@ -40,30 +37,21 @@ Sitemap: ${base}/sitemap.xml
 `);
 });
 
+// The public site has no /blogs routes (they render the 404 page), so blog URLs are not listed.
 router.get("/sitemap.xml", async (req, res) => {
   try {
     const base = siteUrl();
     const staticPages = [
-      { path: "", priority: "1.0", changefreq: "weekly" },
+      { path: "/", priority: "1.0", changefreq: "weekly" },
       { path: "/services", priority: "0.9", changefreq: "monthly" },
       { path: "/projects", priority: "0.8", changefreq: "monthly" },
       { path: "/about-us", priority: "0.8", changefreq: "monthly" },
       { path: "/contact", priority: "0.8", changefreq: "monthly" },
-      { path: "/blogs", priority: "0.9", changefreq: "daily" },
       { path: "/privacy-policy", priority: "0.3", changefreq: "yearly" },
     ];
 
-    // Only index clean URLs — skip ?page= / ?category= / ?search= to avoid thin duplicates.
-    const blogs = await Blog.find(publishedFilter)
-      .select("slug updatedAt publishedAt")
-      .sort({ publishedAt: -1 })
-      .lean();
-
-    const today = new Date().toISOString().split("T")[0];
-
     const caseStudyPages = CASE_STUDY_SLUGS.map((slug) => ({
       loc: `${base}/projects/case-study/${slug}`,
-      lastmod: today,
       changefreq: "monthly",
       priority: "0.7",
     }));
@@ -71,17 +59,10 @@ router.get("/sitemap.xml", async (req, res) => {
     const urls = [
       ...staticPages.map(({ path, priority, changefreq }) => ({
         loc: `${base}${path}`,
-        lastmod: today,
         changefreq,
         priority,
       })),
       ...caseStudyPages,
-      ...blogs.map((b) => ({
-        loc: `${base}/blogs/${b.slug}`,
-        lastmod: (b.updatedAt || b.publishedAt || new Date()).toISOString().split("T")[0],
-        changefreq: "monthly",
-        priority: "0.7",
-      })),
     ];
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -90,7 +71,6 @@ ${urls
   .map(
     (u) => `  <url>
     <loc>${escapeXml(u.loc)}</loc>
-    <lastmod>${u.lastmod}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
   </url>`

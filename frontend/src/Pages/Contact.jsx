@@ -1,18 +1,30 @@
 import ContactForm from "../Components/UI/ContactForm";
 import { CONTACT_PHONE_DISPLAY, TEL_URL } from "../config/contact";
+import { FlipHeading, HeroDepth, Reveal3D } from "../Components/public/Depth";
 import { SiteContainer } from "../Components/public/SiteShell";
 
+const HEADING = [
+  { text: "Let’s scope what you’re" },
+  { text: "building.", className: "font-expressive lowercase italic tracking-normal" },
+];
+
 const Contact = () => (
-  <div className="hero-glow min-h-[70dvh] py-section-md md:py-section-lg">
-    <SiteContainer className="grid grid-cols-1 items-start gap-gutter-xl lg:grid-cols-12">
+  <div className="hero-glow relative min-h-[70dvh] overflow-hidden py-section-md md:py-section-lg">
+    <HeroDepth />
+    <SiteContainer className="relative z-10 grid grid-cols-1 items-start gap-gutter-xl lg:grid-cols-12">
       <div className="flex flex-col gap-gutter-lg lg:col-span-5">
-        <h1 className="text-balance font-display text-display-lg-mobile uppercase tracking-tight text-ink-primary md:text-display-lg">
-          Let&apos;s scope what you&apos;re <span className="font-expressive lowercase italic tracking-normal">building.</span>
-        </h1>
-        <p className="font-body text-body-lg text-pretty text-ink-secondary">
+        <FlipHeading
+          as="h1"
+          parts={HEADING}
+          className="text-balance font-display text-display-lg-mobile uppercase tracking-tight text-ink-primary md:text-display-lg"
+        />
+        <p className="hero-sub-in font-body text-body-lg text-pretty text-ink-secondary">
           Share your goals and timeline — we respond within one business day with next steps and a clear estimate range.
         </p>
-        <div className="flex flex-col gap-gutter-md rounded-card border border-outline-subtle bg-obsidian-card p-card-pad">
+        <Reveal3D
+          delay={120}
+          className="flex flex-col gap-gutter-md rounded-card border border-outline-subtle bg-obsidian-card p-card-pad shadow-[0_24px_48px_-32px_rgba(29,43,140,0.35)]"
+        >
           <div>
             <span className="font-mono text-mono-xs uppercase text-brand-cyan">Phone</span>
             <a href={TEL_URL} className="mt-gutter-xs block font-body text-body-lg text-ink-primary hover:text-violet-accent">
@@ -28,11 +40,14 @@ const Contact = () => (
               thebluepeakstudio@gmail.com
             </a>
           </div>
-        </div>
+        </Reveal3D>
       </div>
-      <div className="rounded-card border border-outline-subtle bg-obsidian-card p-card-pad md:p-gutter-xl lg:col-span-7">
+      <Reveal3D
+        delay={80}
+        className="rounded-card border border-outline-subtle bg-obsidian-card p-card-pad shadow-[0_40px_80px_-48px_rgba(29,43,140,0.45)] md:p-gutter-xl lg:col-span-7"
+      >
         <ContactForm variant="editorial" />
-      </div>
+      </Reveal3D>
     </SiteContainer>
   </div>
 );
