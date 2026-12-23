@@ -3,6 +3,7 @@ import { useNavigate, Navigate } from "react-router-dom";
 import { Eye, EyeOff, Shield } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { RequiredMark } from "../components/ui/Input";
+import ThemeToggle from "../components/layout/ThemeToggle";
 import toast from "react-hot-toast";
 import { adminHome } from "../utils/adminPaths";
 
@@ -97,7 +98,8 @@ export default function Login() {
   };
 
   return (
-    <div className="admin-login flex h-[100dvh] items-center justify-center overflow-hidden bg-obsidian px-gutter-md py-gutter-lg font-body text-ink-primary">
+    <div className="admin-login relative flex h-[100dvh] items-center justify-center overflow-hidden bg-obsidian px-gutter-md py-gutter-lg font-body text-ink-primary">
+      <ThemeToggle className="absolute right-gutter-md top-gutter-md" />
       <div className="flex w-full max-w-[420px] flex-col gap-gutter-lg">
         <div className="flex items-center gap-gutter-sm">
           <BrandMark />

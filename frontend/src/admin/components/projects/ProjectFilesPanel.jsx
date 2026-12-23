@@ -47,7 +47,7 @@ function DocumentPreviewModal({ preview, onClose, onPreviewError }) {
         onClick={onClose}
         aria-label="Close preview"
       />
-      <div className="absolute inset-x-3 top-3 bottom-3 flex flex-col overflow-hidden rounded-xl bg-white shadow-xl sm:inset-x-auto sm:left-1/2 sm:w-full sm:max-w-4xl sm:-translate-x-1/2">
+      <div className="absolute inset-x-3 top-3 bottom-3 flex flex-col overflow-hidden rounded-xl bg-obsidian-card shadow-xl sm:inset-x-auto sm:left-1/2 sm:w-full sm:max-w-4xl sm:-translate-x-1/2">
         <header className="flex shrink-0 items-center justify-between gap-3 border-b border-admin-border px-4 py-3">
           <h3 className="truncate text-sm font-semibold text-admin-text">{preview.fileName}</h3>
           <button
@@ -230,7 +230,7 @@ export default function ProjectFilesPanel({ projectId }) {
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full rounded-lg border border-admin-border bg-white px-3 py-2 text-sm sm:max-w-xs"
+              className="w-full rounded-lg border border-admin-border bg-obsidian-card px-3 py-2 text-sm sm:max-w-xs"
             >
               {DOCUMENT_CATEGORIES.map((c) => (
                 <option key={c} value={c}>
@@ -289,7 +289,7 @@ export default function ProjectFilesPanel({ projectId }) {
           </div>
 
           {files.length > 0 && (
-            <ul className="divide-y divide-admin-border rounded-lg border border-admin-border bg-white">
+            <ul className="divide-y divide-admin-border rounded-lg border border-admin-border bg-obsidian-card">
               {files.map((file, i) => (
                 <li key={`${file.name}-${i}`} className="flex items-center justify-between gap-3 px-3 py-2.5">
                   <div className="flex min-w-0 items-center gap-2">

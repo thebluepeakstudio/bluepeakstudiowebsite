@@ -199,7 +199,7 @@ export default function ProjectWizard({ initial, onSubmit, loading, onCancel, su
           <div key={label} className="flex items-center gap-2">
             <span
               className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold ${
-                i <= step ? "bg-admin-primary text-white" : "bg-admin-muted text-admin-textMuted"
+                i <= step ? "bg-pill-surface text-pill-ink" : "bg-admin-muted text-admin-textMuted"
               }`}
             >
               {i + 1}

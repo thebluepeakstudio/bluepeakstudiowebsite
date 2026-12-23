@@ -16,11 +16,11 @@ export default function SeoPreview({ title, seoTitle, excerpt, seoDescription, s
   const url = slug ? `bluepeakstudio.in/blogs/${slug}` : "bluepeakstudio.in/blogs/your-post-slug";
 
   return (
-    <div className="rounded-2xl border border-admin-border/80 bg-slate-50/80 p-4">
+    <div className="rounded-2xl border border-admin-border/80 bg-obsidian-elevated/50 p-4">
       <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-admin-textMuted">
         Google search preview
       </p>
-      <div className="rounded-xl border border-admin-border bg-white p-4 shadow-sm">
+      <div className="rounded-xl border border-admin-border bg-obsidian-card p-4 shadow-sm">
         <p className="truncate text-sm text-emerald-700">{url}</p>
         <p className="mt-1 line-clamp-2 text-lg text-blue-700">
           {displayTitle}

@@ -1,3 +1,6 @@
+/** Colors resolve to CSS variables (see src/tailwind.css) so the CRM can swap them for its dark theme. */
+const v = (name) => `rgb(var(--c-${name}) / <alpha-value>)`;
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -9,28 +12,28 @@ export default {
     extend: {
       colors: {
         admin: {
-          primary: "#1D2B8C",
-          primaryDark: "#16226F",
-          surface: "#FFFFFF",
-          muted: "#EDEAE3",
-          border: "#E2DFD7",
-          text: "#141726",
-          textMuted: "#5C6278",
-          secondary: "#474D66",
-          glow: "#E6F4FE",
-          canvas: "#F6F4EF",
+          primary: v("accent"),
+          primaryDark: v("accent-strong"),
+          surface: v("card"),
+          muted: v("elevated"),
+          border: v("outline"),
+          text: v("ink"),
+          textMuted: v("ink-muted"),
+          secondary: v("ink-secondary"),
+          glow: v("glow"),
+          canvas: v("canvas"),
         },
-        obsidian: "#F6F4EF",
-        "obsidian-elevated": "#EDEAE3",
-        "obsidian-card": "#FFFFFF",
-        "violet-glow": "#E6F4FE",
-        "violet-accent": "#1D2B8C",
-        "brand-cyan": "#0369A1",
-        "ink-primary": "#141726",
-        "ink-secondary": "#474D66",
-        "ink-muted": "#5C6278",
-        "outline-subtle": "#E2DFD7",
-        "pill-surface": "#1D2B8C",
+        obsidian: v("canvas"),
+        "obsidian-elevated": v("elevated"),
+        "obsidian-card": v("card"),
+        "violet-glow": v("glow"),
+        "violet-accent": v("accent"),
+        "brand-cyan": v("cyan"),
+        "ink-primary": v("ink"),
+        "ink-secondary": v("ink-secondary"),
+        "ink-muted": v("ink-muted"),
+        "outline-subtle": v("outline"),
+        "pill-surface": v("pill"),
         "pill-ink": "#FFFFFF",
       },
       borderRadius: {

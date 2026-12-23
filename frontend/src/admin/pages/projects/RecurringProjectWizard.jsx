@@ -197,7 +197,7 @@ export default function RecurringProjectWizard({
           <div key={label} className="flex items-center gap-2">
             <span
               className={`rounded-full px-3 py-1 text-xs font-medium ${
-                i === step ? "bg-admin-primary text-white" : "bg-admin-muted text-admin-textMuted"
+                i === step ? "bg-pill-surface text-pill-ink" : "bg-admin-muted text-admin-textMuted"
               }`}
             >
               {label}

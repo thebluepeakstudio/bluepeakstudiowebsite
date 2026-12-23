@@ -4,6 +4,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "react-hot-toast";
 import { AuthProvider, useAuth } from "./context/AuthContext";
+import { ThemeProvider } from "./context/ThemeContext";
 import { adminQueryClient } from "./queryClient";
 import ProtectedRoute from "./components/layout/ProtectedRoute";
 import AdminLayout from "./components/layout/AdminLayout";
@@ -78,6 +79,7 @@ function AdminHome() {
 export default function AdminApp() {
   return (
     <QueryClientProvider client={adminQueryClient}>
+      <ThemeProvider>
       <AuthProvider>
       <div className="admin-panel min-h-screen bg-obsidian font-body text-ink-primary">
         <Toaster
@@ -85,9 +87,9 @@ export default function AdminApp() {
           containerStyle={{ top: 12 }}
           toastOptions={{
             style: {
-              background: "#FFFFFF",
-              color: "#141726",
-              border: "1px solid #E2DFD7",
+              background: "rgb(var(--c-card))",
+              color: "rgb(var(--c-ink))",
+              border: "1px solid rgb(var(--c-outline))",
             },
           }}
         />
@@ -119,6 +121,7 @@ export default function AdminApp() {
         </Suspense>
       </div>
       </AuthProvider>
+      </ThemeProvider>
     </QueryClientProvider>
   );
 }

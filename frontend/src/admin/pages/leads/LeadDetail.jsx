@@ -287,7 +287,7 @@ export default function LeadDetail() {
         action={
           !lead.isConverted && (
             <label className="block w-full cursor-pointer sm:w-auto">
-              <span className="inline-flex w-full items-center justify-center gap-1 rounded-lg bg-admin-primary px-3 py-2 text-xs font-medium text-white sm:w-auto sm:py-1.5">
+              <span className="inline-flex w-full items-center justify-center gap-1 rounded-lg bg-pill-surface px-3 py-2 text-xs font-medium text-pill-ink sm:w-auto sm:py-1.5">
                 <Upload size={14} /> Upload
               </span>
               <input type="file" multiple className="hidden" onChange={handleUpload} />

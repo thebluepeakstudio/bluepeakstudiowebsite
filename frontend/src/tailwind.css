@@ -1,3 +1,36 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Space-separated RGB channels so Tailwind opacity modifiers (e.g. bg-obsidian-card/50) keep working. */
+:root {
+  --c-canvas: 246 244 239;
+  --c-elevated: 237 234 227;
+  --c-card: 255 255 255;
+  --c-outline: 226 223 215;
+  --c-ink: 20 23 38;
+  --c-ink-secondary: 71 77 102;
+  --c-ink-muted: 92 98 120;
+  --c-glow: 230 244 254;
+  --c-accent: 29 43 140;
+  --c-accent-strong: 22 34 111;
+  --c-pill: 29 43 140;
+  --c-cyan: 3 105 161;
+}
+
+/* Only the CRM sets this class (see admin/context/ThemeContext.jsx). */
+html.crm-dark {
+  color-scheme: dark;
+  --c-canvas: 13 15 23;
+  --c-elevated: 30 34 48;
+  --c-card: 21 24 36;
+  --c-outline: 45 50 70;
+  --c-ink: 233 235 243;
+  --c-ink-secondary: 184 189 207;
+  --c-ink-muted: 145 151 173;
+  --c-glow: 32 41 88;
+  --c-accent: 150 166 255;
+  --c-accent-strong: 186 197 255;
+  --c-pill: 69 88 224;
+  --c-cyan: 56 189 248;
+}

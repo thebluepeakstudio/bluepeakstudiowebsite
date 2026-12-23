@@ -18,7 +18,7 @@ export default function Modal({ open, onClose, title, description, children, siz
 
   return createPortal(
     <div className="fixed inset-0 z-[100] overflow-y-auto" role="dialog" aria-modal="true">
-      <div className="fixed inset-0 bg-ink-primary/35" onClick={onClose} aria-hidden="true" />
+      <div className="fixed inset-0 bg-black/45" onClick={onClose} aria-hidden="true" />
       <div className="flex min-h-full items-end justify-center p-0 sm:items-start sm:p-6">
         <div
           className={`relative flex w-full flex-col ${sizes[size]} max-h-[92dvh] rounded-t-card border border-outline-subtle bg-obsidian-card shadow-xl sm:max-h-[calc(100vh-3rem)] sm:rounded-card`}

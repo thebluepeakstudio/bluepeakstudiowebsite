@@ -1,6 +1,7 @@
 import { Menu, LogOut, ChevronRight } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import ThemeToggle from "./ThemeToggle";
 import { adminPath, adminHome, adminLogin, getAdminPathSegments } from "../../utils/adminPaths";
 
 const breadcrumbMeta = {
@@ -65,6 +66,8 @@ export default function Topbar({ onMenuClick, title, pathname }) {
 
       <div className="flex shrink-0 items-center gap-gutter-md">
         <span className="hidden font-body text-body-sm text-ink-muted sm:inline">{today}</span>
+
+        <ThemeToggle />
 
         <button
           type="button"

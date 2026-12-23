@@ -11,6 +11,14 @@
     <meta name="description" content="BluePeak Studio internal CRM" />
 
     <link rel="preconnect" href="https://ik.imagekit.io" crossorigin />
+    <script>
+      try {
+        var t = localStorage.getItem("crm-theme");
+        if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("crm-dark");
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

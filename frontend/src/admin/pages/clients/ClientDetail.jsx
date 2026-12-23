@@ -327,7 +327,7 @@ export default function ClientDetail() {
         title="Attachments"
         action={
           <label className="cursor-pointer">
-            <span className="inline-flex items-center gap-1 rounded-lg bg-admin-primary px-3 py-1.5 text-xs font-medium text-white">
+            <span className="inline-flex items-center gap-1 rounded-lg bg-pill-surface px-3 py-1.5 text-xs font-medium text-pill-ink">
               <Upload size={14} /> Upload
             </span>
             <input type="file" multiple className="hidden" onChange={handleUpload} />
